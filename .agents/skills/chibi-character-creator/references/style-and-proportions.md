@@ -84,3 +84,22 @@ Mọi thông số dưới đây tính theo **D = đường kính đầu**.
 ### Quy tắc cho nhân vật không phải dạng người
 - Tự chọn hình dạng mắt/mày phù hợp đặc trưng loài (quái vật, linh thú, thần thú), nhưng **vẫn giữ nguyên tắc không vẽ miệng**.
 - Các đặc điểm nhận diện cố định quanh mặt (vòng quanh mắt khỉ, râu hổ/trâu, vằn, vương miện...) **giữ nguyên ở cả 6 biểu cảm**.
+
+---
+
+## 5. Phong cách sắc sảo / Võ hiệp (`wuxia-brush.mjs` + `wuxia-portrait.mjs`)
+
+Khi dự án dùng nền 2D tương phản cao hoặc hướng tới chất lượng hoạt hình võ hiệp/manhua sắc sảo, nâng cấp tóc và khuôn mặt bằng `scripts/wuxia-brush.mjs` và `scripts/wuxia-portrait.mjs` (vẫn giữ nguyên 100% khung `D`, tách lớp và pivot):
+
+1. **Tóc nhiều lớp vuốt tự nhiên (không răng cưa hình sin, không khối tròn chùm mây):**
+   - Dùng các mảng Bézier khép kín (`brush`) xếp lớp từ tối sang sáng: lớp nền tối → các lọn tóc chính có chuyển sắc (`gradient`) → dải highlight sáng cong mượt ôm khối đầu (cấm vạch đường thẳng màu xám thô).
+   - Bóng mái tóc đổ xuống trán (`face()` trong `wuxia-portrait.mjs`) tính trực tiếp từ alpha của `toc-sung`, nên bóng ôm sát từng ngọn tóc mái.
+   - Tóc mai hai bên ôm sát đường viền mặt, không để kẹt tam giác da thừa ở mép phải; tóc xõa/áo choàng (`phia-sau`) luôn dừng gọn trên `bodyBottomY` / `groundY`.
+2. **Đôi mắt & lông mày cá tính hóa theo nhân vật (`PORTRAIT_PRESETS`):**
+   - Dùng 4 sắc thái chuẩn có thể tinh chỉnh thêm `iris: [deep, mid, glow]`, `angle`, `height`, `blush`:
+     - `heroic`: mắt sáng thanh thoát, lông mày anh khí.
+     - `fierce`: mắt xếch sắc lạnh, mí trên vuốt nhọn, kiếm mi thẳng xếch.
+     - `elder`: mắt uy nghiêm có nếp mí dưới nhẹ, lông mày bạc viền mực.
+     - `gentle`: mắt to dịu dàng có hàng mi cong ngoài, liễu diệp mi thanh mảnh, má ửng mềm.
+   - Mống mắt 3 tầng (viền tối – màu mắt nhân vật – vầng sáng lưỡi liềm phía dưới + 2 chấm bắt sáng) nằm gọn trong khe mí; tránh vẽ lòng trắng quá lớn gây cảm giác trợn mắt.
+3. **Ngưỡng kiểm duyệt bắt buộc:** 0% pixel của `toc-sung` (mái, mũ, dải lụa, mặt nạ) đè lên vùng mắt/mày/miệng trên toàn bộ 6 biểu cảm.

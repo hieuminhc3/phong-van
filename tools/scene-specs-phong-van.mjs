@@ -17,7 +17,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "hung-ba", x: 640, expr: "gian", exprChanges: [{ at: 4.5, expr: "ngac-nhien" }], action: "guard", label: "Hùng Bá" },
         { slug: "ne-bo-tat", x: 1280, flip: true, expr: "nham", action: "talk", enterAt: 2.2, enterFrom: "right", label: "Nê Bồ Tát" }
       ],
-      cards: [{ type: "prophecy-carp-dragon", at: 5.5, end: d("S01") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 3.5, scale: 1.14, x: 40, y: -25, dur: 1.4 },
@@ -72,7 +71,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "hoc-sinh-doc-truyen", x: 480, expr: "binh-thuong", action: "idle", label: "Manga Nhật" },
         { slug: "bo-kinh-van", x: 1440, flip: true, scale: 1.1, showProp: false, expr: "gian", action: "attack", actionAt: 9.5, label: "Manhua Hồng Kông" }
       ],
-      cards: [{ type: "manga-vs-manhua", at: 0.4, end: d("S04") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 9.2, scale: 1.16, x: -120, y: -25, dur: 0.9 },
@@ -88,7 +86,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "coder-ke-chuyen", x: 520, expr: "vui", exprChanges: [{ at: 12.0, expr: "binh-thuong" }], action: "talk", label: "Coder Kể Chuyện" },
         { slug: "hung-ba", x: 1380, flip: true, expr: "gian", enterAt: 12.2, enterFrom: "right", action: "guard", label: "Hùng Bá" }
       ],
-      cards: [{ type: "balance-scale", at: 12.4, end: d("S05") - 0.2, opts: { tilt: 0 } }],
       camera: [
         { at: 0, scale: 1.1, x: 100, y: -20 },
         { at: 6.0, scale: 1.0, x: 0, y: 0, dur: 1.5 },
@@ -104,7 +101,7 @@ export function buildSceneSpecs(timelineById) {
         { slug: "nhiep-phong", x: 640, showProp: false, expr: "vui", enterAt: 14.0, enterFrom: "left", action: "idle", label: "PHONG (Gió)" },
         { slug: "bo-kinh-van", x: 1280, flip: true, showProp: false, expr: "gian", enterAt: 15.2, enterFrom: "right", action: "guard", label: "VÂN (Mây)" }
       ],
-      cards: [{ type: "hanzi-phong-van", at: 1.8, end: d("S06") - 0.2 }],
+      cards: [{ type: "hanzi-phong-van", at: 2.2, end: 13.5 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 14.0, scale: 1.08, x: 0, y: -15, dur: 1.6 },
@@ -118,7 +115,6 @@ export function buildSceneSpecs(timelineById) {
       actors: [
         { slug: "hung-ba", x: 960, scale: 1.08, expr: "gian", action: "attack", actionAt: 10.5, label: "Hùng Bá — Thiên Hạ Hội" }
       ],
-      cards: [{ type: "tam-phan-triangle", at: 7.8, end: d("S07") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 7.8, scale: 1.12, x: 0, y: -25, dur: 1.4 },
@@ -134,7 +130,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "hung-ba", x: 560, expr: "gian", exprChanges: [{ at: 12.0, expr: "vui" }, { at: 23.0, expr: "ngac-nhien" }], action: "guard", label: "Hùng Bá" },
         { slug: "ne-bo-tat", x: 1360, flip: true, expr: "nham", action: "talk", label: "Nê Bồ Tát" }
       ],
-      cards: [{ type: "prophecy-two-verses", at: 9.5, end: d("S08") - 0.2 }],
       camera: [
         { at: 0, scale: 1.02, x: 0, y: 0 },
         { at: 9.5, scale: 1.0, x: 0, y: 8, dur: 1.2 },
@@ -149,7 +144,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "coder-ke-chuyen", x: 520, expr: "binh-thuong", exprChanges: [{ at: 14.5, expr: "vui" }], action: "talk", label: "Coder Kể Chuyện" },
         { slug: "dong-nghiep-van-phong", x: 1360, flip: true, expr: "vui", enterAt: 13.5, enterFrom: "right", action: "bounce", label: "Bệnh nhân vui tính" }
       ],
-      cards: [{ type: "health-check-gag", at: 13.8, end: d("S09") - 0.2 }],
       camera: [
         { at: 0, scale: 1.12, x: 120, y: -25 },
         { at: 7.5, scale: 1.02, x: 40, y: 0, dur: 1.4 },
@@ -180,7 +174,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "doan-soai", x: 1360, flip: true, expr: "gian", action: "attack", actionAt: 4.0, exitAt: 13.2, label: "Đoạn Soái (Hỏa Lân Kiếm)" },
         { slug: "coder-ke-chuyen", x: 960, expr: "binh-thuong", enterAt: 13.6, action: "talk", label: "Nhớ kỹ 2 gạch đầu dòng!" }
       ],
-      cards: [{ type: "two-sticky-notes", at: 13.8, end: d("S11") - 0.2 }],
       camera: [
         { at: 0, scale: 1.02, x: 0, y: 0 },
         { at: 3.5, scale: 1.15, x: 0, y: -25, dur: 0.8 },
@@ -212,7 +205,7 @@ export function buildSceneSpecs(timelineById) {
         { slug: "bo-kinh-van", x: 960, showProp: false, expr: "gian", action: "idle", label: "van.ts" },
         { slug: "nhiep-phong", x: 1440, flip: true, showProp: false, expr: "binh-thuong", action: "idle", label: "phong.ts" }
       ],
-      cards: [{ type: "coder-split-repo", at: 1.5, end: d("S13") - 0.2 }],
+      cards: [{ type: "coder-split-repo", at: 10.0, end: 24.0 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 11.0, scale: 1.07, x: 0, y: -15, dur: 1.8 },
@@ -244,7 +237,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "hung-ba", x: 960, scale: 1.08, expr: "vui", action: "guard", label: "Hùng Bá" },
         { slug: "bo-kinh-van", x: 1440, flip: true, showProp: false, expr: "gian", action: "guard", label: "Phi Vân Đường" }
       ],
-      cards: [{ type: "coin-phong-van", at: 16.5, end: d("S15") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 9.0, scale: 1.12, x: 0, y: -25, dur: 1.6 },
@@ -310,7 +302,7 @@ export function buildSceneSpecs(timelineById) {
         { slug: "bo-kinh-van", x: 900, showProp: false, expr: "gian", action: "attack", actionAt: 11.0, label: "Vân" },
         { slug: "hung-ba", x: 1420, flip: true, expr: "gian", exprChanges: [{ at: 21.5, expr: "ngac-nhien" }, { at: 23.2, expr: "buon" }], action: "defeat", actionAt: 21.8, label: "Hùng Bá" }
       ],
-      cards: [{ type: "ma-ha-vo-luong", at: 14.0, end: d("S19") - 0.2 }],
+      cards: [{ type: "ma-ha-vo-luong", at: 14.5, end: 20.8 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 10.8, scale: 1.16, x: 40, y: -25, dur: 1.0 },
@@ -356,7 +348,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "u-nhuoc", x: 980, flip: true, expr: "buon", exprChanges: [{ at: 5.5, expr: "nham" }], action: "faint", actionAt: 5.4, label: "U Nhược" },
         { slug: "hung-ba-an-cu", x: 1380, flip: true, expr: "ngac-nhien", exprChanges: [{ at: 8.5, expr: "buon" }, { at: 11.0, expr: "nham" }], action: "faint", actionAt: 11.2, vfx: "tear", vfxAt: 8.6, label: "Hùng Bá" }
       ],
-      cards: [{ type: "khong-tu-unhuoc-mirror", at: 15.0, end: d("S22") - 0.2 }],
       camera: [
         { at: 0, scale: 1.04, x: 120, y: -15 },
         { at: 5.0, scale: 1.22, x: -40, y: -40, dur: 0.9 },
@@ -375,7 +366,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "tuyet-vo-than", x: 1220, flip: true, expr: "gian", action: "guard", label: "Tuyệt Vô Thần" },
         { slug: "tuyet-tam", x: 1540, flip: true, scale: 0.92, expr: "binh-thuong", enterAt: 14.0, enterFrom: "right", label: "Tuyệt Tâm" }
       ],
-      cards: [{ type: "dragon-vein-map", at: 10.0, end: 18.2 }],
       camera: [
         { at: 0, scale: 1.15, x: -110, y: -25 },
         { at: 10.0, scale: 1.0, x: 0, y: 0, dur: 1.4 },
@@ -391,7 +381,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "tuyet-vo-than", x: 660, expr: "gian", action: "guard", label: "Quân tiên phong" },
         { slug: "thien-hoang", x: 1260, flip: true, scale: 1.08, expr: "gian", action: "attack", actionAt: 12.0, label: "Thiên Hoàng Đông Doanh" }
       ],
-      cards: [{ type: "dragon-vein-map", at: 3.0, end: d("S24") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 11.5, scale: 1.18, x: -80, y: -30, dur: 1.5 },
@@ -408,7 +397,7 @@ export function buildSceneSpecs(timelineById) {
         { slug: "nhiep-phong-nhap-ma", x: 640, showProp: true, expr: "gian", enterAt: 10.3, action: "attack", actionAt: 11.2, label: "PHONG NHẬP MA" },
         { slug: "thien-hoang", x: 1320, flip: true, expr: "vui", enterAt: 13.0, enterFrom: "right", label: "Thiên Hoàng" }
       ],
-      cards: [{ type: "nhap-ma-formula", at: 7.5, end: d("S25") - 0.2 }],
+      cards: [{ type: "nhap-ma-formula", at: 10.3, end: 15.8 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 10.2, scale: 1.26, x: 140, y: -45, dur: 0.5, ease: "power4.out" },
@@ -438,7 +427,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "nhiep-phong", x: 600, showProp: false, expr: "vui", action: "idle", label: "Được trọng dụng" },
         { slug: "doan-lang", x: 1320, flip: true, expr: "buon", exprChanges: [{ at: 16.0, expr: "gian" }], action: "guard", vfx: "anger", vfxAt: 16.5, label: "Đoạn Lãng (Hỏa Lân Kiếm)" }
       ],
-      cards: [{ type: "two-sticky-notes", at: 4.0, end: 11.5, opts: { highlight: 2 } }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 12.0, scale: 1.22, x: -130, y: -40, dur: 1.5 }
@@ -469,7 +457,7 @@ export function buildSceneSpecs(timelineById) {
         { slug: "nhiep-phong", x: 620, showProp: false, expr: "ngac-nhien", exprChanges: [{ at: 16.5, expr: "buon" }], enterAt: 13.1, action: "cry", label: "Nhiếp Phong tỉnh lại" },
         { slug: "bo-kinh-van", x: 1220, flip: true, showProp: false, expr: "gian", exprChanges: [{ at: 16.0, expr: "nham" }], action: "attack", actionAt: 12.2, moves: [{ at: 16.2, x: 1360, y: 1460, dur: 2.2 }], label: "Bộ Kinh Vân" }
       ],
-      cards: [{ type: "cliff-ending-114", at: 19.0, end: d("S29") - 0.2 }],
+      cards: [{ type: "cliff-ending-114", at: 20.5, end: d("S29") - 0.3 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 11.8, scale: 1.24, x: 0, y: -40, dur: 0.9 },
@@ -485,7 +473,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "nhiep-phong", x: 740, showProp: false, expr: "buon", action: "idle", label: "Gió (Nhiếp Phong)" },
         { slug: "bo-kinh-van", x: 1220, flip: true, showProp: false, opacity: 0.72, expr: "nham", action: "float", label: "Mây (Bộ Kinh Vân)" }
       ],
-      cards: [{ type: "cliff-ending-114", at: 14.0, end: d("S30") - 0.2 }],
       camera: [
         { at: 0, scale: 1.12, x: 0, y: -20 },
         { at: 10.0, scale: 1.0, x: 0, y: 0, dur: 3.0 }
@@ -516,7 +503,6 @@ export function buildSceneSpecs(timelineById) {
       actors: [
         { slug: "de-thich-thien", x: 960, scale: 1.08, expr: "nham", exprChanges: [{ at: 16.0, expr: "vui" }], action: "float", label: "Đế Thích Thiên (Từ Phúc)" }
       ],
-      cards: [{ type: "tu-phuc-timeline", at: 6.5, end: d("S32") - 0.2 }],
       camera: [
         { at: 0, scale: 1.18, x: 0, y: -40 },
         { at: 6.5, scale: 1.0, x: 0, y: 0, dur: 1.4 },
@@ -564,7 +550,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "doan-lang", x: 960, showProp: false, expr: "buon", action: "idle", label: "#2 Đoạn Lãng" },
         { slug: "dong-nghiep-van-phong", x: 1420, flip: true, expr: "buon", enterAt: 26.5, enterFrom: "right", action: "idle", label: "Đồng nghiệp đứng #2" }
       ],
-      cards: [{ type: "second-place-podium", at: 2.0, end: d("S35") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 14.0, scale: 1.16, x: 0, y: -30, dur: 1.8 },
@@ -595,7 +580,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "bo-thien", x: 960, expr: "binh-thuong", action: "guard", label: "Bộ Thiên" },
         { slug: "dich-phong", x: 1440, flip: true, expr: "vui", action: "idle", label: "Dịch Phong" }
       ],
-      cards: [{ type: "gen-f2-tree", at: 2.0, end: d("S37") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 12.0, scale: 1.1, x: 0, y: -20, dur: 2.0 },
@@ -643,7 +627,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "bo-kinh-van", x: 1180, showProp: true, expr: "gian", exprChanges: [{ at: 26.0, expr: "buon" }], enterAt: 18.0, action: "guard", label: "Bộ Kinh Vân" },
         { slug: "lien-thanh-chi", x: 1520, flip: true, expr: "gian", action: "guard", label: "Liên Thành Chí" }
       ],
-      cards: [{ type: "part3-three-factions", at: 1.5, end: 13.0 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 14.2, scale: 1.18, x: 110, y: -30, dur: 0.9 },
@@ -678,10 +661,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "bo-kinh-van", x: 960, showProp: false, expr: "gian", label: "Bộ Kinh Vân" },
         { slug: "tan-suong", x: 1440, flip: true, expr: "buon", label: "Tần Sương" }
       ],
-      cards: [
-        { type: "balance-scale", at: 0.4, end: 9.0, opts: { tilt: 11, answer: "ĐÁP ÁN: CHÍNH HÙNG BÁ TỰ TẠO RA!" } },
-        { type: "loyalty-checklist", at: 9.4, end: d("S42") - 0.2 }
-      ],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 10.0, scale: 1.06, x: 0, y: -12, dur: 1.8 },
@@ -696,7 +675,7 @@ export function buildSceneSpecs(timelineById) {
         { slug: "coder-ke-chuyen", x: 520, expr: "binh-thuong", exprChanges: [{ at: 19.0, expr: "ngac-nhien" }], action: "talk", label: "Client (Retry liên tục)" },
         { slug: "hung-ba", x: 1400, flip: true, expr: "gian", exprChanges: [{ at: 27.5, expr: "ngac-nhien" }], action: "defeat", actionAt: 28.0, vfx: "!", vfxAt: 27.6, label: "Server (Quá tải thật!)" }
       ],
-      cards: [{ type: "retry-storm-ide", at: 16.5, end: d("S43") - 0.2 }],
+      cards: [{ type: "retry-storm-ide", at: 23.0, end: 32.5 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 16.5, scale: 1.06, x: 0, y: -15, dur: 1.4 },
@@ -712,7 +691,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "nhiep-phong", x: 740, showProp: false, expr: "buon", action: "idle", label: "Nhiếp Phong" },
         { slug: "bo-kinh-van", x: 1220, flip: true, showProp: false, expr: "nham", action: "float", label: "Người phá vòng lặp" }
       ],
-      cards: [{ type: "three-gen-cycle", at: 1.0, end: 18.0 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 18.5, scale: 1.22, x: 0, y: -45, dur: 2.2 }
@@ -728,7 +706,6 @@ export function buildSceneSpecs(timelineById) {
         { slug: "nhiep-phong", x: 960, showProp: true, expr: "binh-thuong", label: "Quách Phú Thành" },
         { slug: "hung-ba", x: 1420, flip: true, expr: "gian", label: "Thiên Diệp Chân Nhất" }
       ],
-      cards: [{ type: "movie-1998-card", at: 5.5, end: d("S45") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 14.0, scale: 1.1, x: 0, y: -20, dur: 2.0 },
@@ -742,7 +719,6 @@ export function buildSceneSpecs(timelineById) {
       actors: [
         { slug: "coder-ke-chuyen", x: 960, expr: "vui", action: "talk", label: "Coder Kể Chuyện" }
       ],
-      cards: [{ type: "movie-vs-comic-size", at: 1.0, end: d("S46") - 0.2 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 8.5, scale: 1.12, x: 0, y: -25, dur: 1.8 }
@@ -765,7 +741,7 @@ export function buildSceneSpecs(timelineById) {
         { slug: "coder-ke-chuyen", x: 960, expr: "vui", action: "bounce", label: "Hẹn gặp lại các bác!" },
         { slug: "bo-kinh-van", x: 1460, flip: true, showProp: true, expr: "gian", exprChanges: [{ at: 18.0, expr: "nham" }], action: "guard", label: "PHE VÂN" }
       ],
-      cards: [{ type: "outro-questions", at: 2.2, end: d("S47") - 0.3 }],
+      cards: [{ type: "outro-questions", at: 11.0, end: d("S47") - 0.3 }],
       camera: [
         { at: 0, scale: 1.0, x: 0, y: 0 },
         { at: 14.0, scale: 1.08, x: 0, y: -15, dur: 2.0 }

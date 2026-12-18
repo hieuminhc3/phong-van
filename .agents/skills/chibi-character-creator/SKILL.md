@@ -14,10 +14,10 @@ Skill tự đứng được: chép cả thư mục `.agents/` sang dự án khá
 
 | Nằm trong skill (dùng chung) | Nằm trong dự án (riêng từng dự án) |
 |---|---|
-| Bộ vẽ `chibi-engine.mjs`, hàm vẽ dùng chung `chibi-helpers.mjs`, hoa văn áo `costume-details.mjs` | `video-project.json`: thư mục, tỉ lệ xuất, màu viền, mô-đun vẽ riêng |
+| Bộ vẽ `chibi-engine.mjs`, bút vector sắc nét `wuxia-brush.mjs`, khuôn mặt/mắt/mày sắc sảo `wuxia-portrait.mjs`, hàm vẽ dùng chung `chibi-helpers.mjs`, hoa văn áo `costume-details.mjs` | `video-project.json`: thư mục, tỉ lệ xuất, màu viền, danh sách mô-đun vẽ riêng (`characters.renderers`) |
 | Bộ vẽ mặc định `default-renderer.mjs` (vẽ từ `config.json`, không cần code) | Thư mục nhân vật (`nhan-vat/<slug>/`: config, meta, sheet, layers) |
-| CLI `render-cast.mjs`, `character-pack.mjs` | Mô-đun vẽ riêng từng nhân vật (ví dụ `ve-nhan-vat/*.mjs`) |
-| Quy chuẩn tỉ lệ, biểu cảm, tách lớp, diễn hoạt, nhịp dựng | Danh sách nhân vật, hồ sơ phong cách, nhân vật ngoại lệ (`characters.profile`) |
+| CLI `render-cast.mjs`, `character-pack.mjs` | Mô-đun vẽ riêng từng nhóm nhân vật (ví dụ `ve-nhan-vat/cast-*.mjs`) |
+| Quy chuẩn tỉ lệ, biểu cảm, tách lớp, diễn hoạt, nhịp dựng điện ảnh | Danh sách nhân vật, hồ sơ phong cách, nhân vật ngoại lệ (`characters.profile`) |
 | | Component rig trong code dựng (công cụ dựng nào cũng được) |
 
 ## Cấu hình dự án (`video-project.json` ở gốc dự án)
@@ -78,7 +78,10 @@ Gốc dự án được tìm theo thứ tự: `--root <thư mục>`, biến `VID
    ```powershell
    node .agents/skills/chibi-character-creator/scripts/render-cast.mjs <slug>
    ```
-3. Thêm đặc điểm nhận diện (tai, sừng, mũ, đuôi, đạo cụ riêng): viết hàm vẽ cho `<slug>` trong một mô-đun vẽ của dự án, khai mô-đun ở `characters.renderers`, rồi chạy lại lệnh trên. Lấy hàm vẽ có sẵn gần giống làm mẫu. Khung chung (đầu `1D`, thân viên đạn `1,17D`, không cánh tay) **không được phá**.
+3. **Thêm tạo hình, tóc & thần thái sắc sảo (khuyên dùng cho dự án võ hiệp / kể chuyện chất lượng cao):**
+   - Dùng trực tiếp `brush`, `gradient`, `layer`, `color` trong `scripts/wuxia-brush.mjs` và `portrait(ctx, hairHat, style)` trong `scripts/wuxia-portrait.mjs` để vẽ tóc nhiều lớp vuốt nhọn mềm mại, mũ/vương miện/râu/dải lụa sắc nét và đôi mắt 3 tầng phát sáng có cá tính riêng từng nhân vật.
+   - **Làm mẫu & chia nhóm song song với Codex CLI (`gpt-6.3-astra`):** Với dàn nhiều nhân vật (10–30+ nhân vật), nên vẽ mẫu **4 nhân vật tiêu biểu** (nam chính, lạnh lùng/phản diện, lão giả/tông sư, nữ chính) để người dùng duyệt trước; sau đó tách phần còn lại thành **3–4 file mô-đun `.mjs` độc lập** khai báo trong mảng `characters.renderers` của `video-project.json` để chạy song song nhiều tiến trình Codex CLI mà không xung đột file.
+   - Khung chung (đầu `1D`, thân viên đạn `1,17D`, không cánh tay, không miệng ở tư thế đứng trên sheet) **không được phá**.
 4. Rig đặc biệt không theo khung chung (thú bốn chân…): viết `<thư mục nhân vật>/<slug>/render.mjs` tự xuất pack; `render-cast.mjs` sẽ chạy file đó.
 5. Không dùng AI sinh ảnh raster thay bước vẽ bằng code: không giữ được tỉ lệ `D`, màu viền và tách lớp sạch.
 
@@ -100,5 +103,8 @@ Dự án có thể có nhân vật không theo quy chuẩn chibi (ví dụ ngư�
    node .agents/skills/chibi-character-creator/scripts/character-pack.mjs validate <slug>
    node .agents/skills/chibi-character-creator/scripts/character-pack.mjs validate --all
    ```
-2. Mở `sheet.png` bằng công cụ đọc ảnh: tỉ lệ 2 đầu (`~2,1D`), mặt lệch phải 3/4, sheet không có miệng, không có cánh tay thừa, nét viền mềm đúng màu viền dự án, không răng cưa.
-3. Nếu đã gắn vào video: chạy kiểm tra kiểu của dự án và xem still một cảnh có nhân vật.
+2. **Tự kiểm ảnh (`sheet.png`) & đo điểm ảnh:**
+   - Mở `sheet.png` xem bằng mắt: tỉ lệ 2 đầu (`~2,1D`), mặt lệch phải 3/4, sheet không có miệng ở tư thế đứng, không có cánh tay thừa, nét viền mềm đúng màu viền dự án, không răng cưa.
+   - **Kiểm 0% chồng lấn:** tóc mái, mũ, mặt nạ, dải lụa trên `toc-sung.png` **không được đè pixel lên mắt/mày/miệng** ở cả 6 biểu cảm; lớp `phia-sau.png` (tóc xõa, áo choàng) phải dừng trên `bodyBottomY` / `groundY`, không thò đuôi xuống dưới chân.
+3. Nếu có thêm/bớt lớp (như thêm `phia-sau.png`), xóa `meta.json` cũ của nhân vật đó trước khi render lại rồi chạy đồng bộ manifest (`characters.manifest`).
+4. Nếu đã gắn vào video: chạy kiểm tra của dự án và xem still một cảnh thực tế ghép nhân vật trên nền mới.

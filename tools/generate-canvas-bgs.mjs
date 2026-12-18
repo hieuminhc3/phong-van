@@ -6,11 +6,12 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import zlib from "node:zlib";
 
 const W = 2560;
 const H = 1440;
-const OUT_DIR = "d:/Youtube/phong-van/boi-canh";
+const OUT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../boi-canh");
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 // Minimal RGB (colorType=2, no alpha!) PNG writer so kiem-tra-nen.mjs doesn't warn about alpha
@@ -58,99 +59,131 @@ function writeRgbPng(filePath, w, h, rgb) {
   console.log(`Wrote ${filePath} (${w}x${h}, RGB 8-bit)`);
 }
 
-function hash2d(x, y) {
-  let n = (x * 374761393 + y * 668265263) ^ 0x5bf03635;
-  n = (n ^ (n >>> 13)) * 1274126177;
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+// Mix two opaque 0xRRGGBB colors. Keep the center flat and tint only the edges.
+function mix(a, b, amount) {
+  const t = 1 - amount;
+  const r = Math.round((a >> 16) * t + (b >> 16) * amount);
+  const g = Math.round(((a >> 8) & 255) * t + ((b >> 8) & 255) * amount);
+  const blue = Math.round((a & 255) * t + (b & 255) * amount);
+  return (r << 16) | (g << 8) | blue;
 }
 
-function clamp(v) { return v < 0 ? 0 : (v > 255 ? 255 : Math.round(v)); }
-
-// 1. giay-ke-o-kem.png (#f7f6f1 + grid #ecebe6 + soft subtle horizon ground band)
-{
+function render(slug, horizon, tint, strength, pixel) {
   const buf = Buffer.alloc(W * H * 3);
-  const horizonY = Math.round(H * 0.65);
-  const step = 64;
+  const horizonY = Math.round(H * horizon);
+  let i = 0;
   for (let y = 0; y < H; y++) {
-    const isGround = y >= horizonY;
-    const baseR = isGround ? 243 : 247;
-    const baseG = isGround ? 240 : 246;
-    const baseB = isGround ? 232 : 241;
-    const hLine = Math.abs(y - horizonY) <= 1;
-    const yGrid = (y % step === 0);
+    const ny = (2 * y / (H - 1) - 1) ** 2;
     for (let x = 0; x < W; x++) {
-      const xGrid = (x % step === 0);
-      let r = baseR, g = baseG, b = baseB;
-      if (hLine) {
-        r = 220; g = 212; b = 198;
-      } else if (xGrid || yGrid) {
-        r -= 10; g -= 10; b -= 10;
+      const nx = (2 * x / (W - 1) - 1) ** 2;
+      const fade = Math.max(0, (nx + ny - 0.5) / 1.5);
+      const color = pixel(x, y, y - horizonY);
+      const rgb = mix(color, tint, strength * fade * fade * (3 - 2 * fade));
+      buf[i++] = rgb >> 16;
+      buf[i++] = (rgb >> 8) & 255;
+      buf[i++] = rgb & 255;
+    }
+  }
+  writeRgbPng(path.join(OUT_DIR, `${slug}.png`), W, H, buf);
+}
+
+// Distance from a pixel center to the nearest rule, for symmetric 2 px lines.
+const cell = 64;
+function gridDistance(position, period = cell) {
+  return Math.abs((position % period) + 0.5 - period / 2);
+}
+
+// A thin ochre molding with a light lip, a dark lower edge and a short shadow.
+render("giay-ke-o-kem", 0.65, 0xbf7927, 0.19, (x, y, dy) => {
+  if (dy < -10) {
+    const grid = gridDistance(x) < 1 || gridDistance(y) < 1;
+    return grid ? 0xdac5a3 : 0xfbf8f0;
+  }
+  if (dy < -8) return 0xbe8844;
+  if (dy < -5) return 0xffe5ac;
+  if (dy < 0) return 0xd8a65c;
+  if (dy < 3) return 0x9f692e;
+  return mix(0xefe7d6, 0x986127, 0.27 * Math.exp(-(dy - 3) / 10));
+});
+
+// Fold the four corners together to draw the same ink key pattern in each.
+function scrollCorner(u, v) {
+  const a = Math.max(u, v);
+  const b = Math.min(u, v);
+  if (a > 76 || b > 32) return false;
+  if (a >= 72 || (a >= 44 && b >= 28)) return true;
+  if (a >= 44 && a <= 48 && b >= 13) return true;
+  if (a >= 44 && a <= 61 && b >= 13 && b <= 17) return true;
+  return Math.abs(u - 18) + Math.abs(v - 18) <= 9;
+}
+
+render("co-thu-tien-tri", 0.64, 0x88410e, 0.52, (x, y, dy) => {
+  // Both rules sit between 3% and 4% of the image dimensions.
+  const u = Math.min(x, W - 1 - x) - 80;
+  const v = Math.min(y, H - 1 - y) - 44;
+  const inset = Math.min(u, v);
+  if (inset >= 0 && inset < 5) return 0x4d2c1a;
+  if (inset >= 10 && (inset < 13 || scrollCorner(u - 10, v - 10))) return 0x603719;
+
+  // Stop the gilded divider at the inner rule.
+  if (inset < 13 || dy < -8) return dy < 0 ? 0xf3e2be : 0xe3cca0;
+  if (dy < -5) return 0x995524;
+  if (dy < -2) return 0xffdf91;
+  if (dy < 2) return 0xb87632;
+  if (dy < 5) return 0x80421d;
+  return mix(0xe3cca0, 0x8e4618, 0.28 * Math.exp(-(dy - 5) / 13));
+});
+
+// Tab strip, line ticks and scroll thumb occupy only the outer 80 px.
+function ideGutter(x, y) {
+  if (y < 80) {
+    for (let i = 0; i < 3; i++) {
+      if ((x - 72 - i * 28) ** 2 + (y - 49) ** 2 <= 7 ** 2) {
+        return [0x51dbfc, 0x488ff3, 0x536784][i];
       }
-      const grain = (hash2d(x >> 1, y >> 1) - 0.5) * 4;
-      const i = (y * W + x) * 3;
-      buf[i] = clamp(r + grain);
-      buf[i + 1] = clamp(g + grain);
-      buf[i + 2] = clamp(b + grain);
     }
+    if (x >= 176 && x < 416 && y >= 22) {
+      if (y >= 76) return 0x36cafa;
+      if (y >= 46 && y < 52 && x >= 204 && x < 315) return 0x456680;
+      return 0x1c2b40;
+    }
+    return y >= 78 ? 0x34516a : 0x101522;
   }
-  writeRgbPng(path.join(OUT_DIR, "giay-ke-o-kem.png"), W, H, buf);
+  if (x < 80) {
+    if (x >= 78) return 0x30465c;
+    const tick = y - 112;
+    const start = tick % 128 === 0 ? 46 : 57;
+    if (tick >= 0 && tick % 32 === 0 && x >= start && x < 70) return 0x537692;
+  } else {
+    if (x < W - 78) return 0x30465c;
+    if (x >= W - 70 && x < W - 60 && y >= 120 && y < 300) return 0x395f7d;
+  }
+  return 0x101522;
 }
 
-// 2. co-thu-tien-tri.png (#efe4cc warm antique parchment + subtle vignette + faint scroll border)
-{
-  const buf = Buffer.alloc(W * H * 3);
-  const horizonY = Math.round(H * 0.64);
-  for (let y = 0; y < H; y++) {
-    const ny = (y / H - 0.5) * 2;
-    const isGround = y >= horizonY;
-    const baseR = isGround ? 232 : 239;
-    const baseG = isGround ? 218 : 228;
-    const baseB = isGround ? 190 : 204;
-    for (let x = 0; x < W; x++) {
-      const nx = (x / W - 0.5) * 2;
-      const vig = Math.max(0, (nx * nx * 0.65 + ny * ny * 0.65 - 0.35)) * 22;
-      const grain = (hash2d(x >> 2, y >> 2) - 0.5) * 7;
-      let r = baseR - vig + grain;
-      let g = baseG - vig * 1.05 + grain;
-      let b = baseB - vig * 1.15 + grain;
-      // Subtle frame line at 3% margin (outside action/ground area)
-      const nearFrame = (x >= 72 && x <= W - 72 && y >= 48 && y <= H - 48) &&
-        (Math.abs(x - 72) <= 2 || Math.abs(x - (W - 72)) <= 2 || Math.abs(y - 48) <= 2 || Math.abs(y - (H - 48)) <= 2);
-      if (nearFrame) { r -= 32; g -= 34; b -= 38; }
-      const i = (y * W + x) * 3;
-      buf[i] = clamp(r);
-      buf[i + 1] = clamp(g);
-      buf[i + 2] = clamp(b);
-    }
-  }
-  writeRgbPng(path.join(OUT_DIR, "co-thu-tien-tri.png"), W, H, buf);
-}
+const major = 4 * cell;
+render("dark-ide-coder", 0.65, 0x01040d, 0.58, (x, y, dy) => {
+  const distance = Math.abs(dy);
+  if (distance <= 1) return 0x89f7ff;
+  if (distance <= 3) return 0x00baff;
 
-// 3. dark-ide-coder.png (#1b1f2a dark IDE grid + subtle stage ground strip)
-{
-  const buf = Buffer.alloc(W * H * 3);
-  const horizonY = Math.round(H * 0.65);
-  const step = 64;
-  for (let y = 0; y < H; y++) {
-    const isGround = y >= horizonY;
-    const baseR = isGround ? 22 : 27;
-    const baseG = isGround ? 26 : 31;
-    const baseB = isGround ? 36 : 42;
-    const hLine = Math.abs(y - horizonY) <= 1;
-    const yGrid = (y % step === 0);
-    for (let x = 0; x < W; x++) {
-      const xGrid = (x % step === 0);
-      let r = baseR, g = baseG, b = baseB;
-      if (hLine) {
-        r = 56; g = 72; b = 104;
-      } else if (xGrid || yGrid) {
-        r += 9; g += 11; b += 15;
+  let color = 0x0c101a;
+  if (dy < 0) {
+    if (y < 80 || x < 80 || x >= W - 80) {
+      color = ideGutter(x, y);
+    } else {
+      // Two-pixel rules with short cyan crosses every fourth intersection.
+      const gx = gridDistance(x, major);
+      const gy = gridDistance(y + cell / 2, major);
+      if (Math.min(gx, gy) < 1) {
+        color = Math.max(gx, gy) < 8 ? 0x5bbadd : 0x2b5069;
+      } else {
+        const grid = gridDistance(x + cell / 2) < 1 || gridDistance(y) < 1;
+        color = grid ? 0x22374b : 0x121724;
       }
-      const i = (y * W + x) * 3;
-      buf[i] = clamp(r);
-      buf[i + 1] = clamp(g);
-      buf[i + 2] = clamp(b);
     }
   }
-  writeRgbPng(path.join(OUT_DIR, "dark-ide-coder.png"), W, H, buf);
-}
+  if (distance > 90) return color;
+  const glow = 0.52 * Math.exp(-distance / 8) + 0.2 * Math.exp(-distance / 26);
+  return mix(color, 0x008cff, glow);
+});

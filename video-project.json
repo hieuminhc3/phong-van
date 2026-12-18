@@ -23,7 +23,11 @@
     "exportScale": 2,
     "outline": "#3A2418",
     "renderers": [
-      "ve-nhan-vat/phong-van-cast.mjs"
+      "ve-nhan-vat/phong-van-cast.mjs",
+      "ve-nhan-vat/cast-core-vo-hiep.mjs",
+      "ve-nhan-vat/cast-giang-ho-1.mjs",
+      "ve-nhan-vat/cast-phan-dien.mjs",
+      "ve-nhan-vat/cast-the-he-sau.mjs"
     ],
     "manifest": "video/assets/data/characters-meta.json",
     "profile": "ve-nhan-vat/README.md"

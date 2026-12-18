@@ -10,7 +10,7 @@ import os
 import wave
 import numpy as np
 
-ROOT = r"d:\Youtube\phong-van"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 
 with open(os.path.join(ROOT, "kich-ban", "timeline.json"), encoding="utf-8") as f:

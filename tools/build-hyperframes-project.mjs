@@ -7,9 +7,11 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildSceneSpecs } from "./scene-specs-phong-van.mjs";
 
-const ROOT = "d:/Youtube/phong-van";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
 const VIDEO_DIR = path.join(ROOT, "video");
 const COMP_DIR = path.join(VIDEO_DIR, "compositions");
 fs.mkdirSync(COMP_DIR, { recursive: true });
@@ -145,10 +147,10 @@ const bgmFile = path.join(ROOT, "audio/bgm_master.wav");
 const sfxFile = path.join(ROOT, "audio/sfx_master.wav");
 const extraAudioTags = [];
 if (fs.existsSync(bgmFile)) {
-  extraAudioTags.push(`      <audio id="bgm-master" class="clip" src="assets/audio/bgm_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="4" data-volume="0.24"></audio>`);
+  extraAudioTags.push(`      <audio id="bgm-master" class="clip" src="assets/audio/bgm_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="3" data-volume="0.24"></audio>`);
 }
 if (fs.existsSync(sfxFile)) {
-  extraAudioTags.push(`      <audio id="sfx-master" class="clip" src="assets/audio/sfx_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="5" data-volume="0.85"></audio>`);
+  extraAudioTags.push(`      <audio id="sfx-master" class="clip" src="assets/audio/sfx_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="4" data-volume="0.85"></audio>`);
 }
 
 // 4. Write root video/index.html
@@ -161,12 +163,18 @@ const sceneHosts = timeline.scenes.map((s) => {
 const indexHtml = `<!doctype html>
 <html
   lang="vi"
-  data-composition-variables='[{"id":"channelName","type":"string","label":"Tên kênh","default":"Coder Kể Chuyện"},{"id":"showCaptions","type":"boolean","label":"Hiện phụ đề","default":true}]'
+  data-composition-variables='[{"id":"channelName","type":"string","label":"Tên kênh","default":"Coder Kể Chuyện"}]'
 >
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>Phong Vân — Coder Kể Chuyện</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=JetBrains+Mono:wght@600;700;800&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap"
+    />
     <link rel="stylesheet" href="assets/css/stage.css" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="assets/data/stage-data.js"></script>
@@ -200,8 +208,7 @@ const indexHtml = `<!doctype html>
       data-height="1080"
     >
 ${sceneHosts}
-      <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${totalDur}" data-track-index="2" data-track-kind="captions" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:80;pointer-events:none;"></div>
-      <audio id="voiceover-master" class="clip" src="assets/audio/voiceover_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="3" data-volume="1"></audio>
+      <audio id="voiceover-master" class="clip" src="assets/audio/voiceover_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="2" data-volume="1"></audio>
 ${extraAudioTags.join("\n")}
     </div>
     <script>

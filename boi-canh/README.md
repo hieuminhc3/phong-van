@@ -32,9 +32,9 @@ tilted camera, dynamic Dutch angle
 
 | # | Slug (`boi-canh/<slug>.png`) | Nguồn tạo | Tông | Địa điểm & Cảnh sử dụng | Nhóm Ambient VFX |
 |---|---|---|---|---|---|
-| 1 | `giay-ke-o-kem` | Code/Canvas | Sáng ấm | Nền sổ tay kẻ ô kem `#f7f6f1` — dẫn chuyện, giải thích, outro (S03–06, S09, S14–15, S18, S35, S42, S46–47) | `none` |
-| 2 | `co-thu-tien-tri` | Code/Canvas | Sáng cổ | Nền giấy tuyên chỉ vàng cổ `#efe4cc` — lời sấm, bản đồ, tích sử (S01–02, S08, S23–24, S32, S44) | `dust-gold` |
-| 3 | `dark-ide-coder` | Code/Canvas | Tối tech | Nền IDE lập trình `#1b1f2a` — chia repo, Retry Storm (S13, S43) | `code-grid` |
+| 1 | `giay-ke-o-kem` | Code/Canvas | Sáng ấm | Nền sổ tay kẻ ô kem `#FBF8F0`, sàn `#EFE7D6` — dẫn chuyện, giải thích, outro (S03–06, S09, S14–15, S18, S35, S42, S46–47) | `none` |
+| 2 | `co-thu-tien-tri` | Code/Canvas | Sáng cổ | Nền giấy tuyên chỉ vàng cổ `#F3E2BE`, sàn `#E3CCA0` — lời sấm, bản đồ, tích sử (S01–02, S08, S23–24, S32, S44) | `dust-gold` |
+| 3 | `dark-ide-coder` | Code/Canvas | Tối tech | Nền IDE lập trình `#121724`, sàn `#0C101A` — chia repo, Retry Storm (S13, S43) | `code-grid` |
 | 4 | `thien-ha-hoi-san-dien` | Ảnh AI 2D | Sáng uy nghiêm | Sân đại điện Thiên Hạ Hội ban ngày (S07, S12, S15, S27) | `clouds-slow` |
 | 5 | `thien-ha-hoi-chieu-toi` | Ảnh AI 2D | Tối bão | Sân Thiên Hạ Hội u ám mây đen (S16, S17, S19, S20) | `storm-mist` |
 | 6 | `dinh-nui-vo-lam` | Ảnh AI 2D | Sáng-mờ | Đỉnh núi cao nhìn ra núi non mây phủ (S01, S02, S08) | `clouds-slow` |

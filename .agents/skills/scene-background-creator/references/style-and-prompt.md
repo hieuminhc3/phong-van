@@ -10,14 +10,15 @@ Trước khi viết prompt, đọc hồ sơ phong cách của dự án. Nếu d�
 2. **Dự án mới tinh:** hỏi người dùng thể loại và tông họ muốn, hoặc đề xuất mặc định bên dưới cho hợp với nhân vật chibi.
 3. Ghi hồ sơ vào file (ví dụ `<thư mục nền>/README.md`) gồm: một **khối `<PHONG CÁCH>`** tiếng Anh 3–5 dòng để dán thẳng vào prompt, bảng chi tiết phong cách, biến thể nền tối nếu có, và bảng biến thể theo nhóm địa điểm. Khai đường dẫn ở `backgrounds.profile`.
 
-**Phong cách mặc định** (khi chưa có gì, hợp với nhân vật chibi viền mực ấm):
+**Phong cách mặc định** (tương phản cao, sắc nét, hợp với nhân vật chibi viền mực ấm):
 ```text
-2D storybook illustration for a children's animated series, flat warm colors
-on soft paper texture, clean even dark-brown ink outlines, soft rounded shapes,
-no shading gradients
+2D storybook illustration for an animated explainer series, rich high-contrast colors
+with clear tonal separation between luminous sky, detailed midground, darker saturated
+side wings, and a clean flat stage floor; crisp warm dark-brown ink outlines (#3A2418),
+clean cel-shading on subtle vintage paper grain, no muddy washed-out haze, no 3D render
 ```
 
-Nguyên tắc để nền ăn với nhân vật chibi: nét viền cùng họ màu với viền nhân vật (`characters.outline`), màu phẳng, không đổ bóng 3D, không ảnh chụp.
+Nguyên tắc để nền ăn với nhân vật chibi: nét viền cùng họ màu với viền nhân vật (`characters.outline`), cel-shading sắc nét có độ tương phản tốt (tránh mờ bệt/washed-out), không 3D photorealistic, không ảnh chụp.
 
 ## 2. Bố cục sân khấu (bắt buộc, mọi dự án)
 
@@ -25,9 +26,9 @@ Tọa độ tính theo phần trăm ảnh, ứng với sân khấu mặc định
 
 ```text
  0% ┌──────────────────────────────────────────────┐
-    │ trời / trần: đơn giản, ít chi tiết            │  ← chữ overlay hay đặt ở dải trên cùng
+    │ trời / trần: thoáng đẹp, giàu sắc độ          │  ← để mở bối cảnh (hoặc điểm nhấn chữ không khung ngắn)
     │ cánh gà trái       địa điểm chính      cánh gà│
-    │                    (ở giữa, xa)         phải  │
+    │ (đậm tạo khung)    (ở giữa, xa)        phải   │
 ~62%│──────── chân trời / chân công trình ──────────│  ← 60–68%
     │                                              │
     │      MẶT ĐẤT TRỐNG, PHẲNG                     │  ← nhân vật đứng: chân ở ~87%,
@@ -74,4 +75,5 @@ Nếu công cụ nhận ảnh tham chiếu, đưa kèm 1–2 ảnh nền cũ cù
 - Chân trời quá thấp (`> 72%`): nhân vật đứng lơ lửng trước công trình. Quá cao (`< 55%`): đất chiếm hết, nền trống trải.
 - Bậc thang ở tiền cảnh: chân nhân vật trông như trượt trên bậc.
 - Viền đen tuyền, đổ bóng 3D, phối cảnh nghiêng: lệch bộ, nhìn ra ngay khi đặt cạnh nền cũ.
-- Có chữ giả (biển hiệu, câu đối): xóa hoặc sinh lại, chữ nên thêm bằng overlay trong video.
+- **Màu nhạt bệt, thiếu tương phản (washed-out) hoặc phủ màu tím/xám phẳng cho cảnh đêm:** nâng tách lớp ánh sáng–bóng tối (ví dụ hoàng hôn lửa rực sau mây bão, ánh trăng phản chiếu rõ, cực quang băng sáng) để hình ảnh cuốn mắt ngay từ khung đầu tiên.
+- **Có chữ giả (biển hiệu, câu đối):** xóa hoặc sinh lại; nếu cần nhấn chữ trong video thì đặt chữ thư pháp không khung ngắn gọn qua code dựng.

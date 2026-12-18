@@ -6,8 +6,10 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = "d:/Youtube/phong-van";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
 const CHAR_DIR = path.join(ROOT, "nhan-vat");
 const BG_DIR = path.join(ROOT, "boi-canh");
 const DATA_DIR = path.join(ROOT, "video/assets/data");

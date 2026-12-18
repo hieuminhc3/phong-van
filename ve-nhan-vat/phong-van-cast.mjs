@@ -2,6 +2,7 @@
  * Mô-đun vẽ riêng cho dàn nhân vật lõi dự án Phong Vân (Coder Kể Chuyện).
  * Khai báo trong video-project.json -> characters.renderers.
  */
+import { phong, van, ba, tu } from "./toc-vo-hiep.mjs";
 import {
   createMask,
   createRgba,
@@ -255,46 +256,12 @@ export function createRenderers(helpers) {
 
     /** 2. Hùng Bá — Bang chủ Thiên Hạ Hội (mũ trâm vàng, râu bạc dài oai nghiêm, không cầm vũ khí mặc định) */
     "hung-ba": (ctx) => {
-      const { D, CHAR_W, CHAR_H, headCx, headCy, OUTLINE_W, colors,
-        renderOutlinedMask, renderHairBlock, sdHairCap, applyHairHatCelShading } = ctx;
+      const { colors } = ctx;
       const body = renderBulletBody(ctx, colors.primary, colors.secondary, colors.hemDark, colors.accent, drawBeltAndHemSeams);
-      const headRes = renderStandardHead(ctx, colors.skin);
       const back = renderBackCape(ctx, warmShade(colors.primary, 0.2), 1.12, -0.1);
-
-      // Tóc bạc + búi cao + mũ vương miện vàng kim
-      const hairMask = createMask(CHAR_W, CHAR_H);
-      paintSdfToMask(hairMask, CHAR_W, CHAR_H, (x, y) => {
-        const cap = sdHairCap(x, y, { topBrimD: 0.24, leftSideD: 0.25, bottomCutD: 0.06, cornerSmoothD: 0.08, fringe: false, sideTaperD: 0 });
-        const bun = sdEllipse(x, y, headCx - D * 0.04, headCy - D * 0.56, D * 0.16, D * 0.14);
-        return smin(cap, bun, D * 0.04);
-      });
-      const hairRes = renderHairBlock(hairMask, () => colors.hair);
-      applyHairHatCelShading(hairRes.rgba, hairRes.smoothed, { glossStrength: 0.25, glossY: headCy - D * 0.44 });
-
-      // Vương miện vàng ôm búi tóc
-      const crownMask = createMask(CHAR_W, CHAR_H);
-      paintSdfToMask(crownMask, CHAR_W, CHAR_H, (x, y) => {
-        const base = sdRoundedBox(x, y, headCx - D * 0.03, headCy - D * 0.53, D * 0.16, D * 0.075, D * 0.025);
-        const crest = sdCircle(x, y, headCx - D * 0.02, headCy - D * 0.62, D * 0.07);
-        return smin(base, crest, D * 0.02);
-      });
-      const crownRes = renderOutlinedMask(crownMask, OUTLINE_W * 0.78, () => colors.secondary);
-      compositeRgba(hairRes.rgba, CHAR_W, CHAR_H, crownRes.rgba, CHAR_W, CHAR_H);
-
-      // Râu bạc rậm sóng vỏ sò
-      const beardMask = createMask(CHAR_W, CHAR_H);
-      renderScallopBeard(ctx, beardMask, 0.2, 0.5, 1.08);
-      const beardRes = renderOutlinedMask(beardMask, OUTLINE_W * 0.82, () => colors.hair);
-      compositeRgba(hairRes.rgba, CHAR_W, CHAR_H, beardRes.rgba, CHAR_W, CHAR_H);
-
       return {
-        back,
-        body,
-        head: headRes.rgba,
-        hairHat: hairRes.rgba,
-        noHand: true,
-        browOpts: { browCol: colors.hair },
-        mouthOpts: { mode: "bearded" }
+        ...ba(ctx), body, back, noHand: true,
+        mouthOpts: { mode: "bearded", yOffsetD: 0.213, scale: 0.74 }
       };
     },
 
@@ -331,12 +298,8 @@ export function createRenderers(helpers) {
 
     /** 4. Nhiếp Phong — Tóc dài buông mái bay, áo lam thanh thoát, Tuyết Ẩm Đao */
     "nhiep-phong": (ctx) => {
-      const { D, CHAR_W, CHAR_H, headCx, headCy, colors,
-        renderHairBlock, sdHairCap, applyHairHatCelShading } = ctx;
+      const { colors } = ctx;
       const body = renderBulletBody(ctx, colors.primary, colors.secondary, colors.hemDark, colors.accent, drawBeltAndHemSeams);
-      const headRes = renderStandardHead(ctx, colors.skin);
-      const back = renderBackCape(ctx, colors.hair, 0.92, -0.18);
-
       const prop = renderSwordOrBlade(ctx, helpers, {
         angleDeg: 13,
         bladeCol: hexToRgba("#7fd0f0"),
@@ -347,17 +310,7 @@ export function createRenderers(helpers) {
         bladeWidthD: 0.135,
         curved: true
       });
-
-      const hairMask = createMask(CHAR_W, CHAR_H);
-      paintSdfToMask(hairMask, CHAR_W, CHAR_H, (x, y) => {
-        const cap = sdHairCap(x, y, { topBrimD: 0.23, leftSideD: 0.28, bottomCutD: 0.01, cornerSmoothD: 0.09, fringe: true, sideTaperD: 0 });
-        const lockL = sdRotatedEllipse(x, y, headCx - D * 0.37, headCy + D * 0.14, D * 0.105, D * 0.24, 0.12);
-        return smin(cap, lockL, D * 0.055);
-      });
-      const hairRes = renderHairBlock(hairMask, () => colors.hair);
-      applyHairHatCelShading(hairRes.rgba, hairRes.smoothed, { glossStrength: 0.24, glossY: headCy - D * 0.42 });
-
-      return { back, prop, body, head: headRes.rgba, hairHat: hairRes.rgba, noHand: false };
+      return { ...phong(ctx), body, prop };
     },
 
     /** 5. Nhiếp Phong (Nhập Ma) — Mắt ánh đỏ, hào quang ma khí tím-đỏ, tóc dựng, Ma Đao */
@@ -407,14 +360,10 @@ export function createRenderers(helpers) {
       };
     },
 
-    /** 6. Bộ Kinh Vân — Tóc xoăn dựng xanh đen, áo choàng đỏ sẫm, Tuyệt Thế Hảo Kiếm */
+    /** 6. Bộ Kinh Vân — Tóc xanh đen vuốt ngược, áo choàng đỏ sẫm, Tuyệt Thế Hảo Kiếm */
     "bo-kinh-van": (ctx) => {
-      const { D, CHAR_W, CHAR_H, headCx, headCy, colors,
-        renderHairBlock, sdHairCap, applyHairHatCelShading } = ctx;
+      const { colors } = ctx;
       const body = renderBulletBody(ctx, colors.primary, colors.secondary, colors.hemDark, colors.accent, drawBeltAndHemSeams);
-      const headRes = renderStandardHead(ctx, colors.skin);
-      const back = renderBackCape(ctx, colors.secondary, 1.18, -0.22);
-
       const prop = renderSwordOrBlade(ctx, helpers, {
         angleDeg: 11,
         bladeCol: hexToRgba("#3b434f"),
@@ -425,27 +374,7 @@ export function createRenderers(helpers) {
         bladeWidthD: 0.14,
         curved: false
       });
-
-      // Tóc xoăn dựng đặc trưng kiểu sóng mây
-      const hairMask = createMask(CHAR_W, CHAR_H);
-      paintSdfToMask(hairMask, CHAR_W, CHAR_H, (x, y) => {
-        let d = sdHairCap(x, y, { topBrimD: 0.24, leftSideD: 0.24, bottomCutD: 0.12, cornerSmoothD: 0.08, fringe: true, sideTaperD: 0.02 });
-        const curls = [
-          [-0.32, -0.36, 0.14],
-          [-0.14, -0.52, 0.16],
-          [0.08, -0.53, 0.16],
-          [0.29, -0.42, 0.14],
-          [-0.42, -0.15, 0.12]
-        ];
-        for (const [dx, dy, r] of curls) {
-          d = smin(d, sdCircle(x, y, headCx + D * dx, headCy + D * dy, D * r), D * 0.045);
-        }
-        return d;
-      });
-      const hairRes = renderHairBlock(hairMask, () => colors.hair);
-      applyHairHatCelShading(hairRes.rgba, hairRes.smoothed, { glossStrength: 0.24, glossY: headCy - D * 0.44 });
-
-      return { back, prop, body, head: headRes.rgba, hairHat: hairRes.rgba, noHand: false };
+      return { ...van(ctx), body, prop };
     },
 
     /** 7. Trác Sơn (Ngư dân Phần 2) — Nón lá tre rộng vành, áo vải nâu, sào lưới cá */
@@ -515,32 +444,9 @@ export function createRenderers(helpers) {
 
     /** 9. Khổng Từ — Tóc búi hai bên cài hoa hồng phấn, áo lụa hồng dịu dàng */
     "khong-tu": (ctx) => {
-      const { D, CHAR_W, CHAR_H, headCx, headCy, OUTLINE_W, colors,
-        renderOutlinedMask, renderHairBlock, sdHairCap, applyHairHatCelShading } = ctx;
+      const { colors } = ctx;
       const body = renderBulletBody(ctx, colors.primary, colors.secondary, colors.hemDark, colors.accent, drawBeltAndHemSeams);
-      const headRes = renderStandardHead(ctx, colors.skin);
-
-      const hairMask = createMask(CHAR_W, CHAR_H);
-      paintSdfToMask(hairMask, CHAR_W, CHAR_H, (x, y) => {
-        const cap = sdHairCap(x, y, { topBrimD: 0.22, leftSideD: 0.23, bottomCutD: 0.08, cornerSmoothD: 0.1, fringe: true, sideTaperD: 0.02 });
-        const bunL = sdCircle(x, y, headCx - D * 0.42, headCy - D * 0.34, D * 0.15);
-        const bunR = sdCircle(x, y, headCx + D * 0.32, headCy - D * 0.38, D * 0.14);
-        return smin(smin(cap, bunL, D * 0.04), bunR, D * 0.04);
-      });
-      const hairRes = renderHairBlock(hairMask, () => colors.hair);
-      applyHairHatCelShading(hairRes.rgba, hairRes.smoothed, { glossStrength: 0.24 });
-
-      // Hoa cài tóc hồng trên 2 búi
-      const flowerMask = createMask(CHAR_W, CHAR_H);
-      paintSdfToMask(flowerMask, CHAR_W, CHAR_H, (x, y) => {
-        const fL = sdCircle(x, y, headCx - D * 0.34, headCy - D * 0.3, D * 0.075);
-        const fR = sdCircle(x, y, headCx + D * 0.26, headCy - D * 0.34, D * 0.07);
-        return Math.min(fL, fR);
-      });
-      const flowerRes = renderOutlinedMask(flowerMask, OUTLINE_W * 0.7, () => colors.primary);
-      compositeRgba(hairRes.rgba, CHAR_W, CHAR_H, flowerRes.rgba, CHAR_W, CHAR_H);
-
-      return { body, head: headRes.rgba, hairHat: hairRes.rgba, noHand: true };
+      return { ...tu(ctx), body, noHand: true };
     },
 
     /** 10. Vô Danh — Thiên hạ đệ nhất kiếm (búi tóc nửa đầu, chòm râu gọn đồng bộ bản già, Anh Hùng Kiếm) */

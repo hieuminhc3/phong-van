@@ -170,12 +170,7 @@ window.ChibiStage = (() => {
     flipWrap.appendChild(poseGroup);
     root.appendChild(flipWrap);
 
-    // Nhãn tên dưới chân (chỉ khi bật)
-    if (actorSpec.label) {
-      const lbl = el("div", "chibi-label");
-      lbl.textContent = actorSpec.label;
-      root.appendChild(lbl);
-    }
+    // Nhãn tên dưới chân đã tắt theo yêu cầu người dùng
 
     // Comic VFX icon phía trên đầu (tiết chế theo scene-directing.md)
     let comicEl = null;
@@ -441,59 +436,104 @@ window.ChibiStage = (() => {
       viewport.appendChild(el("div", "split-line", { "data-layout-ignore": "true" }));
     }
 
-    // Floating Graphics / Infographic cards
+    // Floating borderless cinematic typography moments (only 7 iconic beats)
     if (spec.cards && spec.cards.length) {
       const gfxSlot = el("div", "gfx-slot", { "data-layout-allow-overlap": "true" });
       for (const c of spec.cards) {
+        const html = window.StoryGraphics.renderCard(c.type, c.opts || {});
+        if (!html) continue;
         const wrap = el("div", "gfx-wrap", { "data-layout-allow-overlap": "true" });
-        wrap.innerHTML = window.StoryGraphics.renderCard(c.type, c.opts || {});
+        wrap.style.position = "absolute";
+        wrap.style.inset = "0";
+        wrap.style.transformOrigin = "960px 180px";
+        wrap.innerHTML = html;
         gfxSlot.appendChild(wrap);
         const start = c.at ?? 0.25;
         const end = c.end ?? (dur - 0.2);
         tl.fromTo(
           wrap,
-          { opacity: 0, y: 22 },
-          { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" },
+          { opacity: 0, y: 18, scale: 0.92 },
+          { opacity: 1, y: 0, scale: 1.0, duration: 0.36, ease: "back.out(1.4)" },
           start
         );
         if (end < dur - 0.15) {
-          tl.to(wrap, { opacity: 0, y: -14, duration: 0.3, ease: "power2.in" }, end);
+          tl.to(wrap, { opacity: 0, y: -12, scale: 1.03, duration: 0.32, ease: "power2.in" }, end);
         }
       }
       viewport.appendChild(gfxSlot);
     }
 
-    // Top Story Overlay header (compact, title-safe)
-    if (spec.header) {
-      const hdr = el("div", "story-header", { "data-layout-allow-overlap": "true" });
-      const theme = spec.header.theme || "";
-      const pill = el("div", `story-pill ${theme}`.trim());
-      if (spec.header.badge) {
-        const b = el("span", "story-badge");
-        b.textContent = spec.header.badge;
-        pill.appendChild(b);
-      }
-      const txt = el("span");
-      txt.textContent = spec.header.title;
-      pill.appendChild(txt);
-      hdr.appendChild(pill);
+    // Cinematic Wuxia Combat VFX synced to every shakeAt impact cue (blade qi slash + shockwave + speed lines + flash)
+    if (spec.shakeAt && spec.shakeAt.length) {
+      const vfxLayer = el("div", "wuxia-vfx-layer", { "data-layout-ignore": "true" });
+      const bg = spec.bg || "";
+      const palette =
+        bg === "tuyet-son-quyet-dau" || bg === "thien-mon-bang-tuyet"
+          ? { core: "#e6fbff", glow: "#5cd6ff", flash: "rgba(180,242,255,0.28)" }
+          : bg === "kiem-phong-nut-troi" || bg === "ho-luan-khuyen-dem"
+            ? { core: "#f5e8ff", glow: "#c084fc", flash: "rgba(216,180,254,0.26)" }
+            : bg === "lang-van-quat-hang-da" || bg === "chien-truong-u-toi" || bg === "thien-ha-hoi-chieu-toi" || bg === "dark-ide-coder"
+              ? { core: "#fff2d6", glow: "#ff5a47", flash: "rgba(255,120,80,0.26)" }
+              : { core: "#fff9e0", glow: "#f5b83d", flash: "rgba(255,232,160,0.24)" };
 
-      if (spec.header.chips && spec.header.chips.length) {
-        const sub = el("div", "story-subrow");
-        spec.header.chips.forEach((chip, idx) => {
-          const ch = el("div", `story-chip ${theme}`.trim());
-          ch.textContent = chip.text;
-          sub.appendChild(ch);
-          if (chip.activeAt !== undefined) {
-            tl.to(ch, { backgroundColor: "#e8b931", color: "#2b1a10", borderColor: "#3a2418", duration: 0.18 }, chip.activeAt);
-          }
-        });
-        hdr.appendChild(sub);
-      }
+      spec.shakeAt.forEach((sAt, idx) => {
+        const flipSlash = idx % 2 === 1;
+        // 1. Curved sweeping Wuxia Blade Qi Slash
+        const slash = el("div", "wuxia-slash", { "data-layout-ignore": "true" });
+        slash.style.transformOrigin = "960px 640px";
+        slash.innerHTML = `<svg viewBox="0 0 1920 1080" width="1920" height="1080">
+          <g transform="${flipSlash ? "translate(1920,0) scale(-1,1)" : ""}">
+            <path d="M280 790 Q940 310 1660 520 Q1000 430 330 835 Z" fill="${palette.glow}" opacity="0.62"/>
+            <path d="M360 770 Q960 355 1590 525 Q990 420 400 802 Z" fill="${palette.core}" opacity="0.95"/>
+          </g>
+        </svg>`;
+        vfxLayer.appendChild(slash);
+        gsap.set(slash, { opacity: 0, scale: 0.72, rotation: flipSlash ? 6 : -6 });
+        tl.to(slash, { opacity: 1, scale: 1.06, rotation: 0, duration: 0.11, ease: "power3.out" }, sAt - 0.03)
+          .to(slash, { opacity: 0, scale: 1.24, duration: 0.34, ease: "power2.out" }, sAt + 0.08);
 
-      viewport.appendChild(hdr);
-      tl.fromTo(hdr, { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.15);
+        // 2. Expanding Shockwave Ring
+        const ring = el("div", "wuxia-shockwave", { "data-layout-ignore": "true" });
+        ring.style.transformOrigin = "960px 670px";
+        ring.innerHTML = `<svg viewBox="0 0 1920 1080" width="1920" height="1080">
+          <ellipse cx="960" cy="670" rx="220" ry="92" fill="none" stroke="${palette.glow}" stroke-width="14" opacity="0.85"/>
+          <ellipse cx="960" cy="670" rx="185" ry="74" fill="none" stroke="${palette.core}" stroke-width="6" opacity="0.95"/>
+        </svg>`;
+        vfxLayer.appendChild(ring);
+        gsap.set(ring, { opacity: 0, scale: 0.45 });
+        tl.to(ring, { opacity: 0.92, scale: 1.15, duration: 0.14, ease: "power2.out" }, sAt)
+          .to(ring, { opacity: 0, scale: 2.15, duration: 0.38, ease: "power2.out" }, sAt + 0.14);
+
+        // 3. Radial Anime Speed Lines around outer frame
+        const speed = el("div", "wuxia-speedlines", { "data-layout-ignore": "true" });
+        const rays = [];
+        for (let k = 0; k < 24; k += 1) {
+          const ang = (k / 24) * Math.PI * 2;
+          const x1 = (960 + Math.cos(ang) * 700).toFixed(0);
+          const y1 = (540 + Math.sin(ang) * 430).toFixed(0);
+          const x2 = (960 + Math.cos(ang) * 1140).toFixed(0);
+          const y2 = (540 + Math.sin(ang) * 720).toFixed(0);
+          rays.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${palette.core}" stroke-width="${k % 2 === 0 ? 5 : 3}" stroke-linecap="round" opacity="0.65"/>`);
+        }
+        speed.innerHTML = `<svg viewBox="0 0 1920 1080" width="1920" height="1080">${rays.join("")}</svg>`;
+        vfxLayer.appendChild(speed);
+        gsap.set(speed, { opacity: 0, scale: 1.08 });
+        tl.to(speed, { opacity: 0.68, scale: 1.0, duration: 0.09, ease: "power2.out" }, sAt - 0.02)
+          .to(speed, { opacity: 0, scale: 0.96, duration: 0.42, ease: "power2.in" }, sAt + 0.10);
+
+        // 4. Crisp Impact Flash
+        const flash = el("div", "wuxia-flash", { "data-layout-ignore": "true" });
+        flash.style.background = `radial-gradient(circle at 50% 58%, ${palette.flash}, rgba(0,0,0,0) 72%)`;
+        vfxLayer.appendChild(flash);
+        gsap.set(flash, { opacity: 0 });
+        tl.to(flash, { opacity: 1, duration: 0.06, ease: "power2.out" }, sAt)
+          .to(flash, { opacity: 0, duration: 0.22, ease: "power2.out" }, sAt + 0.06);
+      });
+
+      viewport.appendChild(vfxLayer);
     }
+
+    // Top Story Overlay header disabled by user request (no top title banner)
 
     rootEl.appendChild(viewport);
 

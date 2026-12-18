@@ -41,6 +41,16 @@
     },
     {
       "zIndex": 2,
+      "id": "dao-cu",
+      "file": "dao-cu.png",
+      "pivotRule": "hand-center",
+      "pivot": {
+        "x": 644,
+        "y": 778
+      }
+    },
+    {
+      "zIndex": 3,
       "id": "than",
       "file": "than.png",
       "pivotRule": "body-bottom-center",
@@ -50,7 +60,7 @@
       }
     },
     {
-      "zIndex": 3,
+      "zIndex": 4,
       "id": "dau",
       "file": "dau.png",
       "pivotRule": "neck-joint",
@@ -60,7 +70,7 @@
       }
     },
     {
-      "zIndex": 4,
+      "zIndex": 5,
       "id": "toc-sung",
       "file": "toc-sung.png",
       "pivotRule": "neck-joint",
@@ -70,7 +80,7 @@
       }
     },
     {
-      "zIndex": 5,
+      "zIndex": 6,
       "id": "mat",
       "file": "mat-binh-thuong.png",
       "pivotRule": "neck-joint",
@@ -88,7 +98,7 @@
       }
     },
     {
-      "zIndex": 6,
+      "zIndex": 7,
       "id": "may",
       "file": "may-binh-thuong.png",
       "pivotRule": "neck-joint",
@@ -106,7 +116,7 @@
       }
     },
     {
-      "zIndex": 7,
+      "zIndex": 8,
       "id": "mieng",
       "file": "mieng-noi.png",
       "pivotRule": "neck-joint",
@@ -121,6 +131,16 @@
       "pivot": {
         "x": 451,
         "y": 563
+      }
+    },
+    {
+      "zIndex": 9,
+      "id": "ban-tay",
+      "file": "ban-tay.png",
+      "pivotRule": "hand-center",
+      "pivot": {
+        "x": 644,
+        "y": 778
       }
     }
   ]

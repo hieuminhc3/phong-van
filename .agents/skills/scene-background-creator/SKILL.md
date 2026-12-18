@@ -54,10 +54,13 @@ Theo [quy chuẩn bố cục & khuôn prompt](./references/style-and-prompt.md).
 - Không người, không động vật, không chữ, không chữ ký.
 
 ### Bước 3: Sinh ảnh
-- Dùng công cụ sinh ảnh mà người dùng có. Nếu môi trường không có công cụ sinh ảnh, đưa họ prompt hoàn chỉnh, sẵn để dán, kèm prompt phủ định.
-- Sinh 3–4 bản, chọn bản có mặt đất trống nhất và chân trời đúng tầm, không chọn bản đẹp nhất nếu đất bị đá, cỏ, nước chiếm.
-- Đưa kèm 1–2 ảnh nền cũ làm tham chiếu phong cách nếu công cụ cho phép.
-- Lưu tạm ra ngoài thư mục nền cho tới khi qua Bước 4.
+- Dùng công cụ sinh ảnh AI mà người dùng có (ưu tiên **Codex CLI `gpt-6.3-astra`** với công cụ `image_generation` tích hợp, gắn ảnh tham chiếu phong cách bằng `-i <ref.png>`; có thể chia 3–4 nhóm chạy song song nếu tạo nhiều nền). **Không dùng Python/Pillow vẽ hình học đơn giản** cho nền phong cảnh — chỉ dùng code canvas cho các nền đồ họa phẳng (giấy kẻ ô, cổ thư, IDE tối) và luôn dùng đường dẫn tương đối chạy được trên mọi hệ điều hành.
+- Luôn nhấn mạnh **độ tương phản cao, sắc độ tách lớp rõ** (trời sáng/kịch tính, trung cảnh rõ nét, hai cánh gà tối đậm tạo khung chiều sâu, sàn đặt chân phẳng mịn sáng/tối tách biệt với nhân vật) — tránh màu bệt mờ (washed-out).
+- Chuẩn hóa ảnh đầu ra về đúng `2560×1440` PNG 8-bit RGB không alpha bằng FFmpeg:
+  ```bash
+  ffmpeg -y -i "<anh-goc.png>" -vf "scale=2560:1440:force_original_aspect_ratio=increase:flags=lanczos,crop=2560:1440" -pix_fmt rgb24 "<duong-dan-dich.png>"
+  ```
+- Nếu ảnh sinh ra bị rác ở tiền cảnh (đá, cỏ, bậc thang, bóng đậm che sàn), sinh lại hoặc sửa vùng sàn cho tới khi qua Bước 4 với `0 lỗi`.
 
 ### Bước 4: Kiểm tra bằng script
 ```powershell

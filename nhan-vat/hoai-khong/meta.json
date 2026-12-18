@@ -122,6 +122,16 @@
         "x": 451,
         "y": 563
       }
+    },
+    {
+      "zIndex": 8,
+      "id": "ban-tay",
+      "file": "ban-tay.png",
+      "pivotRule": "hand-center",
+      "pivot": {
+        "x": 644,
+        "y": 778
+      }
     }
   ]
 }

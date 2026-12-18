@@ -6,6 +6,8 @@
 # Node & HyperFrames build/preview caches
 node_modules/
 video/.hyperframes/
+video/.thumbnails/
+video/.waveform-cache/
 
 # Windows directory junctions inside video/assets (re-link to nhan-vat, boi-canh, audio)
 video/assets/characters

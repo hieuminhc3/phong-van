@@ -31,12 +31,19 @@ Tài liệu bổ trợ cho `chibi-character-creator` khi dựng storyboard & vid
    - Hang tối, cõi âm, đêm: sương mù mỏng sát đất, đốm sáng mờ.
    - Vườn hoa, rừng mùa thu: cánh hoa, lá rơi thưa.
    - Bảng nhóm hiệu ứng theo từng nền của dự án ghi trong hồ sơ nền (`backgrounds.profile`).
-3. **Hiệu ứng biểu cảm & đạo cụ kể chuyện:**
-   - Dùng icon comic tiết chế (`!`, `?`, mồ hôi, tức giận `#`, nước mắt, sao choáng, mắt bốc lửa, sóng đau đầu) thay vì phóng đại góc xoay/nhảy của thân chibi.
+3. **Hiệu ứng chiêu thức & va chạm điện ảnh (Combat VFX đồng bộ `shakeAt`):**
+   - Tại mỗi mốc va chạm `shakeAt` (khớp đúng tiếng trống/va chạm trong track SFX), bắn một chuỗi hiệu ứng ngắn (~0,5s, 100% deterministic trên timeline) đổi tông màu theo bối cảnh (xanh băng trên núi tuyết, tím điện ở đỉnh kiếm, đỏ lửa ở hang động/bão, vàng kim ở đại điện):
+     - **Vệt đao/kiếm khí cong quét sáng** (blade qi slash SVG) lướt qua vùng giao chiến.
+     - **Vòng xung kích (shockwave ring)** tỏa rộng từ tâm va chạm.
+     - **Tia tốc độ (radial speed lines)** chớp nhẹ ở viền khung hình + **impact flash** 0,18s.
+4. **Hiệu ứng biểu cảm & đạo cụ kể chuyện:**
+   - Dùng icon comic tiết chế (`!`, `?`, mồ hôi, tức giận `#`, nước mắt, sao choáng, trái tim) xuất hiện đúng nhịp phản ứng thay cho việc giải thích bằng chữ.
    - Với bảo bối/vật phẩm đóng vai trò cốt truyện (bảo vật, lá thư, chiếc chìa khóa, tấm bản đồ...), vẽ prop vector cùng màu viền nhân vật của dự án (`characters.outline`, ví dụ `#3A2418`) để animate độc lập đúng khoảnh khắc lời đọc nhắc tới.
-4. **Overlay kể chuyện gọn mắt:**
-   - Chỉ bật overlay ở các điểm neo cấu trúc (câu hỏi trung tâm, đếm số lần, callback, bảng liệt kê, 3 luận điểm, so sánh truyện vs phim, outro).
-   - Đặt ở dải trên cùng (`top: 46–64px`), nhỏ gọn, không che mặt nhân vật bên dưới; dùng `activeRow` / `activeIndex` để sáng dần từng mục theo tiến độ lời đọc.
+5. **Nguyên tắc chữ & khung hình sạch điện ảnh (Gọn sạch — Tránh biến video thành slide PowerPoint):**
+   - **Khung hình mở tối đa (mặc định sạch):** không gắn thanh tiêu đề trên cùng (`story-header`), không gắn phụ đề chèn cứng (`captions`) và không gắn nhãn tên dưới chân nhân vật (`chibi-label`) khi ưu tiên trải nghiệm phim hoạt hình kể chuyện.
+   - **Cắt tối đa thẻ hộp chữ (PowerPoint cards):** không dùng hộp chữ nhật lặp lại nội dung giọng đọc đã kể (gây rối mắt và che mất 35–40% bối cảnh). Chỉ giữ tối đa **~10–15% số cảnh** (khoảng 5–7 khoảnh khắc đắt giá nhất trong video dài 15–20 phút).
+   - **Ưu tiên chữ thư pháp & đồ họa nổi KHÔNG KHUNG (borderless):** chỉ 2–4 chữ lớn đặt trực tiếp trên nền hoặc trên vệt mực loang (ví dụ tên chiêu thức lớn, chữ Hán thư pháp, mốc chương, hoặc chip biểu tượng tối giản cho cảnh ví von code), xuất hiện ngắn 3–6 giây đúng cao trào rồi tan đi.
+   - **Typography tiếng Việt chuẩn:** nạp web font hỗ trợ dấu tiếng Việt sắc nét (`Be Vietnam Pro`, `Playfair Display`, `Ma Shan Zheng` cho thư pháp Hán, `JetBrains Mono` cho code), cỡ chữ đọc **≥ 28px** (tiêu đề `38–78px`), và **thay toàn bộ emoji hệ thống bằng icon SVG vector**.
 
 ---
 
@@ -46,4 +53,5 @@ Tài liệu bổ trợ cho `chibi-character-creator` khi dựng storyboard & vid
 - [ ] Các biến thể theo mốc thời gian (phụ kiện chưa có, vũ khí bị tước…, ghi trong hồ sơ dự án) đã đúng kịch bản chưa?
 - [ ] Có cảnh nào dài `≥ 10s` mà chưa có `beats` không?
 - [ ] Có hành động nào gán sai sắc thái (ví dụ đang hoảng/sợ/trốn mà gán `bounce`) không?
-- [ ] Đã render still kiểm tra các cảnh đại diện (wide, close-up, split-screen, overlay, prop)?
+- [ ] Đã render still kiểm tra các cảnh đại diện (wide, close-up, split-screen, combat VFX, điểm nhấn chữ không khung)?
+- [ ] Tỉ lệ cảnh có chữ/đồ họa nổi có gọn sạch (≤ 15% tổng số cảnh, không hộp chữ dài lặp lời giọng đọc)?
