@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S34" data-width="1920" data-height="1080">
+    <div id="mount-S34" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S34");
+      const spec = {"id":"S34","duration":14.232,"seed":2221,"bg":"thien-mon-bang-tuyet","tint":"rgba(95, 16, 16, 0.22)","header":{"badge":"CÚ ĐÂM SAU LƯNG","title":"Đoạn Lãng đoạt 2 mảnh Long Nguyên & Kết cục","theme":"crimson"},"actors":[{"slug":"nhiep-phong","x":460,"showProp":true,"expr":"gian","action":"attack","actionAt":9.8},{"slug":"bo-kinh-van","x":780,"showProp":true,"expr":"gian","action":"attack","actionAt":9.8},{"slug":"doan-lang","x":1360,"flip":true,"scale":1.08,"expr":"vui","exprChanges":[{"at":10.2,"expr":"ngac-nhien"}],"action":"defeat","actionAt":10.4,"vfx":"!","vfxAt":2.2,"label":"ĐOẠN LÃNG!"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":2.2,"scale":1.28,"x":-160,"y":-50,"dur":0.45,"ease":"power4.out"},{"at":9.6,"scale":1.06,"x":0,"y":-15,"dur":0.8}],"shakeAt":[2.3,10.2]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S34"] = tl;
+    })();
+  </script>
+</template>

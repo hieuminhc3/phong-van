@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S35" data-width="1920" data-height="1080">
+    <div id="mount-S35" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S35");
+      const spec = {"id":"S35","duration":40.055,"seed":2258,"bg":"giay-ke-o-kem","header":{"badge":"GÓC NHÌN CODER","title":"Nhân vật đáng thương nhất — Hội chứng luôn đứng thứ hai"},"actors":[{"slug":"nhiep-phong","x":520,"showProp":false,"expr":"vui","action":"idle","label":"#1 Nhiếp Phong"},{"slug":"doan-lang","x":960,"showProp":false,"expr":"buon","action":"idle","label":"#2 Đoạn Lãng"},{"slug":"dong-nghiep-van-phong","x":1420,"flip":true,"expr":"buon","enterAt":26.5,"enterFrom":"right","action":"idle","label":"Đồng nghiệp đứng #2"}],"cards":[{"type":"second-place-podium","at":2,"end":39.855199999999996}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":14,"scale":1.16,"x":0,"y":-30,"dur":1.8},{"at":26.5,"scale":1.02,"x":-40,"y":0,"dur":1.4}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S35"] = tl;
+    })();
+  </script>
+</template>

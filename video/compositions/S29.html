@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S29" data-width="1920" data-height="1080">
+    <div id="mount-S29" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S29");
+      const spec = {"id":"S29","duration":26.178,"seed":2036,"bg":"vach-nui-bien-may","header":{"badge":"ĐỈNH CAO PHẦN 1","title":"Kỳ Lân Ma & Cú đẩy định mệnh trên vách núi"},"actors":[{"slug":"nhiep-phong-nhap-ma","x":640,"expr":"gian","action":"defeat","actionAt":0.5,"exitAt":13,"label":"Kỳ Lân Ma chiếm xác"},{"slug":"nhiep-phong","x":620,"showProp":false,"expr":"ngac-nhien","exprChanges":[{"at":16.5,"expr":"buon"}],"enterAt":13.1,"action":"cry","label":"Nhiếp Phong tỉnh lại"},{"slug":"bo-kinh-van","x":1220,"flip":true,"showProp":false,"expr":"gian","exprChanges":[{"at":16,"expr":"nham"}],"action":"attack","actionAt":12.2,"moves":[{"at":16.2,"x":1360,"y":1460,"dur":2.2}],"label":"Bộ Kinh Vân"}],"cards":[{"type":"cliff-ending-114","at":19,"end":25.9785}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":11.8,"scale":1.24,"x":0,"y":-40,"dur":0.9},{"at":18.8,"scale":1,"x":0,"y":0,"dur":1.4}],"shakeAt":[12.5]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S29"] = tl;
+    })();
+  </script>
+</template>

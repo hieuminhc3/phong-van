@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S31" data-width="1920" data-height="1080">
+    <div id="mount-S31" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S31");
+      const spec = {"id":"S31","duration":43.619,"seed":2110,"bg":"bo-song-ngu-dan","header":{"badge":"HỒI 5 • PHẦN 2","title":"Hoài Không gặp ngư dân Trác Sơn — Yên bình chỉ khi quên"},"actors":[{"slug":"hoai-khong","x":540,"expr":"binh-thuong","exprChanges":[{"at":14,"expr":"ngac-nhien"}],"action":"talk","vfx":"?","vfxAt":14.2,"label":"Hoài Không"},{"slug":"trac-son","x":1340,"flip":true,"expr":"nham","exprChanges":[{"at":11,"expr":"vui"}],"action":"idle","exitAt":22,"label":"Trác Sơn (Ngư dân)"},{"slug":"bo-kinh-van","x":1340,"flip":true,"showProp":true,"expr":"gian","enterAt":22.2,"exitAt":33.5,"label":"Bộ Kinh Vân trở lại"},{"slug":"coder-ke-chuyen","x":960,"expr":"vui","enterAt":25.5,"action":"talk"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":13.5,"scale":1.2,"x":-120,"y":-35,"dur":1.4},{"at":24,"scale":1.02,"x":0,"y":0,"dur":1.6},{"at":34,"scale":1.1,"x":0,"y":-15,"dur":2}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S31"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S15" data-width="1920" data-height="1080">
+    <div id="mount-S15" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S15");
+      const spec = {"id":"S15","duration":35.717,"seed":1518,"bg":"thien-ha-hoi-san-dien","header":{"badge":"ĐỈNH CAO","title":"Thiên Hạ Hội lên như diều & Cuộc chiến Phe Phong – Phe Vân"},"actors":[{"slug":"nhiep-phong","x":480,"showProp":false,"expr":"vui","action":"idle","label":"Thần Phong Đường"},{"slug":"hung-ba","x":960,"scale":1.08,"expr":"vui","action":"guard","label":"Hùng Bá"},{"slug":"bo-kinh-van","x":1440,"flip":true,"showProp":false,"expr":"gian","action":"guard","label":"Phi Vân Đường"}],"cards":[{"type":"coin-phong-van","at":16.5,"end":35.5173}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":9,"scale":1.12,"x":0,"y":-25,"dur":1.6},{"at":16.5,"scale":1.02,"x":0,"y":0,"dur":1.2},{"at":26,"scale":1.08,"x":0,"y":-15,"dur":1.8}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S15"] = tl;
+    })();
+  </script>
+</template>

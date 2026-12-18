@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S27" data-width="1920" data-height="1080">
+    <div id="mount-S27" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S27");
+      const spec = {"id":"S27","duration":25.792,"seed":1962,"bg":"thien-ha-hoi-san-dien","header":{"badge":"NOTE #2 QUAY LẠI","title":"Đoạn Lãng — Con trai Đoạn Soái, bạn thuở nhỏ của Phong"},"actors":[{"slug":"nhiep-phong","x":600,"showProp":false,"expr":"vui","action":"idle","label":"Được trọng dụng"},{"slug":"doan-lang","x":1320,"flip":true,"expr":"buon","exprChanges":[{"at":16,"expr":"gian"}],"action":"guard","vfx":"anger","vfxAt":16.5,"label":"Đoạn Lãng (Hỏa Lân Kiếm)"}],"cards":[{"type":"two-sticky-notes","at":4,"end":11.5,"opts":{"highlight":2}}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":12,"scale":1.22,"x":-130,"y":-40,"dur":1.5}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S27"] = tl;
+    })();
+  </script>
+</template>

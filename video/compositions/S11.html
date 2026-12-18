@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S11" data-width="1920" data-height="1080">
+    <div id="mount-S11" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S11");
+      const spec = {"id":"S11","duration":22.483,"seed":1370,"bg":"tuyet-son-quyet-dau","header":{"badge":"ĐAO BĂNG VS KIẾM LỬA","title":"Quyết đấu định mệnh & 2 điều bắt buộc ghi nhớ"},"actors":[{"slug":"nhiep-nhan-vuong","x":560,"expr":"gian","action":"attack","actionAt":3.5,"exitAt":13.2,"label":"Tuyết Ẩm Đao"},{"slug":"doan-soai","x":1360,"flip":true,"expr":"gian","action":"attack","actionAt":4,"exitAt":13.2,"label":"Đoạn Soái (Hỏa Lân Kiếm)"},{"slug":"coder-ke-chuyen","x":960,"expr":"binh-thuong","enterAt":13.6,"action":"talk","label":"Nhớ kỹ 2 gạch đầu dòng!"}],"cards":[{"type":"two-sticky-notes","at":13.8,"end":22.2829}],"camera":[{"at":0,"scale":1.02,"x":0,"y":0},{"at":3.5,"scale":1.15,"x":0,"y":-25,"dur":0.8},{"at":13.5,"scale":1,"x":0,"y":0,"dur":0.9}],"shakeAt":[3.8,4.3]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S11"] = tl;
+    })();
+  </script>
+</template>

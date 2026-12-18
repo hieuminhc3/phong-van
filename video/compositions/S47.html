@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S47" data-width="1920" data-height="1080">
+    <div id="mount-S47" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S47");
+      const spec = {"id":"S47","duration":25.233,"seed":2702,"bg":"giay-ke-o-kem","header":{"badge":"CODER KỂ CHUYỆN","title":"Đăng ký kênh & Bật chuông thông báo nhé các bác!","chips":[{"text":"👍 Like & Bình luận","activeAt":2},{"text":"🔴 Đăng ký kênh","activeAt":16.5},{"text":"🔔 Bật chuông","activeAt":18.5}]},"actors":[{"slug":"nhiep-phong","x":460,"showProp":true,"expr":"vui","action":"idle","label":"PHE PHONG"},{"slug":"coder-ke-chuyen","x":960,"expr":"vui","action":"bounce","label":"Hẹn gặp lại các bác!"},{"slug":"bo-kinh-van","x":1460,"flip":true,"showProp":true,"expr":"gian","exprChanges":[{"at":18,"expr":"nham"}],"action":"guard","label":"PHE VÂN"}],"cards":[{"type":"outro-questions","at":2.2,"end":24.9328}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":14,"scale":1.08,"x":0,"y":-15,"dur":2}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S47"] = tl;
+    })();
+  </script>
+</template>

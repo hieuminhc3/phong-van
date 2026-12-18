@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S13" data-width="1920" data-height="1080">
+    <div id="mount-S13" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S13");
+      const spec = {"id":"S13","duration":27.899,"seed":1444,"bg":"dark-ide-coder","header":{"badge":"GÓC NHÌN LẬP TRÌNH","title":"Chia võ công như chia source code / repo","theme":"dark"},"actors":[{"slug":"tan-suong","x":480,"expr":"binh-thuong","action":"idle","label":"suong.ts"},{"slug":"bo-kinh-van","x":960,"showProp":false,"expr":"gian","action":"idle","label":"van.ts"},{"slug":"nhiep-phong","x":1440,"flip":true,"showProp":false,"expr":"binh-thuong","action":"idle","label":"phong.ts"}],"cards":[{"type":"coder-split-repo","at":1.5,"end":27.6992}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":11,"scale":1.07,"x":0,"y":-15,"dur":1.8},{"at":20,"scale":1.12,"x":0,"y":-28,"dur":1.6}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S13"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S20" data-width="1920" data-height="1080">
+    <div id="mount-S20" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S20");
+      const spec = {"id":"S20","duration":28.761,"seed":1703,"bg":"thien-ha-hoi-chieu-toi","header":{"badge":"THIÊN HẠ ĐỆ NHẤT KIẾM","title":"Vô Danh xuất hiện — Người gác cổng của võ lâm"},"actors":[{"slug":"sat-thu-bong-den","x":400,"expr":"gian","action":"attack","actionAt":2,"exitAt":10,"label":"Thập Nhị Sát"},{"slug":"vo-danh","x":960,"expr":"nham","enterAt":7,"action":"guard","label":"Vô Danh"},{"slug":"hung-ba","x":1460,"flip":true,"expr":"buon","action":"defeat","actionAt":1,"label":"Hùng Bá"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":7.2,"scale":1.24,"x":0,"y":-45,"dur":1.1},{"at":18,"scale":1.04,"x":-40,"y":-10,"dur":1.6}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S20"] = tl;
+    })();
+  </script>
+</template>

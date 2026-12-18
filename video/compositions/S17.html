@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S17" data-width="1920" data-height="1080">
+    <div id="mount-S17" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S17");
+      const spec = {"id":"S17","duration":34.271,"seed":1592,"bg":"thien-ha-hoi-chieu-toi","tint":"rgba(95, 16, 22, 0.22)","header":{"badge":"BI KỊCH","title":"Giọt thuốc độc vào chén trà & Cái chết của Khổng Từ","theme":"crimson"},"actors":[{"slug":"bo-kinh-van","x":520,"showProp":false,"expr":"gian","exprChanges":[{"at":13.5,"expr":"ngac-nhien"},{"at":17.5,"expr":"buon"}],"action":"attack","actionAt":12.6,"vfx":"tear","vfxAt":18,"label":"Bộ Kinh Vân"},{"slug":"khong-tu","x":960,"expr":"buon","exprChanges":[{"at":13,"expr":"nham"}],"action":"faint","actionAt":13.2,"label":"Khổng Từ"},{"slug":"nhiep-phong","x":1400,"flip":true,"showProp":false,"expr":"ngac-nhien","exprChanges":[{"at":16,"expr":"buon"}],"action":"cry","label":"Nhiếp Phong"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":12.6,"scale":1.24,"x":0,"y":-45,"dur":0.6,"ease":"power3.out"},{"at":20.5,"scale":1.04,"x":0,"y":0,"dur":2}],"shakeAt":[12.95]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S17"] = tl;
+    })();
+  </script>
+</template>

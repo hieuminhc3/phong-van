@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S08" data-width="1920" data-height="1080">
+    <div id="mount-S08" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S08");
+      const spec = {"id":"S08","duration":34.218,"seed":1259,"bg":"dinh-nui-vo-lam","header":{"badge":"LỜI TIÊN TRI","title":"Hùng Bá hỏi Nê Bồ Tát — Hai câu sấm truyền"},"actors":[{"slug":"hung-ba","x":560,"expr":"gian","exprChanges":[{"at":12,"expr":"vui"},{"at":23,"expr":"ngac-nhien"}],"action":"guard","label":"Hùng Bá"},{"slug":"ne-bo-tat","x":1360,"flip":true,"expr":"nham","action":"talk","label":"Nê Bồ Tát"}],"cards":[{"type":"prophecy-two-verses","at":9.5,"end":34.0184}],"camera":[{"at":0,"scale":1.02,"x":0,"y":0},{"at":9.5,"scale":1,"x":0,"y":8,"dur":1.2},{"at":21.5,"scale":1.12,"x":-30,"y":-15,"dur":1.8}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S08"] = tl;
+    })();
+  </script>
+</template>

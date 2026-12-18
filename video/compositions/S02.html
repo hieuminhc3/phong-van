@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S02" data-width="1920" data-height="1080">
+    <div id="mount-S02" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S02");
+      const spec = {"id":"S02","duration":16.569,"seed":1037,"bg":"thien-ha-hoi-san-dien","tint":"rgba(25, 16, 22, 0.12)","header":{"badge":"HOOK","title":"Gặp Gió Mây hóa rồng — Nhưng quên câu thơ thứ hai","theme":"crimson"},"actors":[{"slug":"hung-ba","x":960,"expr":"vui","exprChanges":[{"at":12.8,"expr":"ngac-nhien"}],"action":"bounce","vfx":"?","vfxAt":13},{"slug":"nhiep-phong","x":520,"scale":0.86,"showProp":false,"expr":"binh-thuong","enterAt":3.2,"enterFrom":"left","label":"PHONG"},{"slug":"bo-kinh-van","x":1400,"scale":0.86,"flip":true,"showProp":false,"expr":"gian","enterAt":4.5,"enterFrom":"right","label":"VÂN"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":5.5,"scale":1.08,"x":0,"y":-18,"dur":1.8},{"at":12.8,"scale":1.32,"x":0,"y":-80,"dur":0.5,"ease":"power4.out"}],"shakeAt":[12.9]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S02"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S32" data-width="1920" data-height="1080">
+    <div id="mount-S32" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S32");
+      const spec = {"id":"S32","duration":39.874,"seed":2147,"bg":"thien-mon-bang-tuyet","header":{"badge":"PHẢN DIỆN PHẦN 2","title":"Đế Thích Thiên — Thân phận thật Từ Phúc bất tử"},"actors":[{"slug":"de-thich-thien","x":960,"scale":1.08,"expr":"nham","exprChanges":[{"at":16,"expr":"vui"}],"action":"float","label":"Đế Thích Thiên (Từ Phúc)"}],"cards":[{"type":"tu-phuc-timeline","at":6.5,"end":39.674299999999995}],"camera":[{"at":0,"scale":1.18,"x":0,"y":-40},{"at":6.5,"scale":1,"x":0,"y":0,"dur":1.4},{"at":22,"scale":1.14,"x":0,"y":-25,"dur":2.2}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S32"] = tl;
+    })();
+  </script>
+</template>

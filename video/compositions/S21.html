@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S21" data-width="1920" data-height="1080">
+    <div id="mount-S21" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S21");
+      const spec = {"id":"S21","duration":10.953,"seed":1740,"bg":"ho-truc-an-cu","header":{"badge":"ẨN CƯ","title":"Phế võ công — Một ông già với đứa con gái ruột"},"actors":[{"slug":"hung-ba-an-cu","x":740,"expr":"nham","action":"idle","label":"Hùng Bá (Ẩn cư)"},{"slug":"u-nhuoc","x":1180,"flip":true,"expr":"vui","action":"idle","label":"U Nhược"}],"camera":[{"at":0,"scale":1.12,"x":0,"y":-20},{"at":4.5,"scale":1,"x":0,"y":0,"dur":3.5}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S21"] = tl;
+    })();
+  </script>
+</template>

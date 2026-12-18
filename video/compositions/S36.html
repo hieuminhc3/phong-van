@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S36" data-width="1920" data-height="1080">
+    <div id="mount-S36" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S36");
+      const spec = {"id":"S36","duration":6.067,"seed":2295,"bg":"tuyet-son-quyet-dau","tint":"rgba(115, 175, 215, 0.20)","header":{"badge":"HẾT PHẦN 2","title":"Phong Vân băng phong — Võ lâm yên bình 10 năm"},"actors":[{"slug":"nhiep-phong","x":760,"showProp":false,"expr":"nham","action":"idle","label":"Nhiếp Phong"},{"slug":"bo-kinh-van","x":1160,"flip":true,"showProp":false,"expr":"nham","action":"idle","label":"Bộ Kinh Vân"}],"camera":[{"at":0,"scale":1.08,"x":0,"y":-15},{"at":0.4,"scale":1,"x":0,"y":0,"dur":5.567}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S36"] = tl;
+    })();
+  </script>
+</template>

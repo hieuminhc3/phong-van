@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "slug": "thien-hoang",
+  "name": "Thiên Hoàng Đông Doanh",
+  "role": "Kẻ mưu chặt Long Mạch",
+  "episodeRef": "Hồi 4 (S24–S25, S28)",
+  "isHumanoid": true,
+  "scaleFactor": 2,
+  "headDiameterPx": 386,
+  "palette": {
+    "outline": "#3A2418",
+    "skin": "#fde4dc",
+    "background": "#f7f6f1",
+    "backgroundGrid": "#ecebe6",
+    "primary": "#a61c1c",
+    "secondary": "#e6b800",
+    "accent": "#cc3333",
+    "hemDark": "#5e1010",
+    "hair": "#242020",
+    "prop": "#e2e8f0"
+  },
+  "traits": [
+    "Hoàng bào đỏ-vàng",
+    "Mũ miện Đông Doanh",
+    "Kiếm Nhật dài"
+  ],
+  "prop": {
+    "name": "Kiếm Nhật",
+    "angleDeg": 11,
+    "thicknessD": 0.09,
+    "touchesGround": false
+  },
+  "look": {
+    "hair": "bun",
+    "beard": false
+  },
+  "costume": {
+    "style": "imperial",
+    "skip": []
+  },
+  "proportions": {
+    "headDiameterD": 1,
+    "bodyHeightD": 1.17,
+    "bodyTopWidthD": 0.66,
+    "bodyBottomWidthD": 0.86,
+    "bodyTopRadiusD": 0.09,
+    "bodyBottomRadiusD": 0.12,
+    "headOverlapTopD": 0.06,
+    "headOffsetXD": 0.15,
+    "faceOffsetXD": 0.125,
+    "hemHeightD": 0.22,
+    "beltThicknessD": 0.14,
+    "beltPositionRatio": 0.5,
+    "outlineBodyD": 0.031,
+    "outlineEyeBrowD": 0.035,
+    "maskSmoothGaussianD": 0.011,
+    "handDiameterD": 0.28,
+    "handOffsetFromHeadXD": 0.5,
+    "multiCharacterSpacingD": 2.7
+  },
+  "expressions": [
+    "binh-thuong",
+    "vui",
+    "gian",
+    "buon",
+    "ngac-nhien",
+    "nham"
+  ],
+  "animation": {
+    "sourceFps": 24,
+    "targetFps": 30,
+    "breathingCycleFrames24": 48,
+    "breathingScaleYMax": 1.03,
+    "blinkIntervalFrames24": [
+      60,
+      96
+    ],
+    "expressionMinHoldFrames24": 8,
+    "headLagFrames24": 2,
+    "secondaryLagFrames24": [
+      3,
+      4
+    ],
+    "squashNormal": [
+      0.92,
+      1.08
+    ],
+    "squashStrong": [
+      0.78,
+      1.25
+    ],
+    "shadowSizeD": [
+      0.8,
+      0.15
+    ]
+  }
+}

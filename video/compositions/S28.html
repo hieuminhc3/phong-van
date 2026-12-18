@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S28" data-width="1920" data-height="1080">
+    <div id="mount-S28" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S28");
+      const spec = {"id":"S28","duration":13.23,"seed":1999,"bg":"lang-van-quat-hang-da","header":{"badge":"LĂNG VÂN QUẬT","title":"Phá hủy Long Cốt & Thiên Hoàng tử trận","theme":"crimson"},"actors":[{"slug":"bo-kinh-van","x":460,"showProp":true,"expr":"gian","action":"attack","actionAt":3},{"slug":"tan-suong","x":760,"scale":0.92,"expr":"gian","action":"guard"},{"slug":"doan-lang","x":1140,"flip":true,"expr":"ngac-nhien","action":"defeat","actionAt":3.4,"exitAt":6.4,"label":"Đoạn Lãng"},{"slug":"thien-hoang","x":1420,"flip":true,"expr":"gian","exprChanges":[{"at":9,"expr":"ngac-nhien"}],"action":"faint","actionAt":9.2,"enterAt":6.2,"label":"Thiên Hoàng"}],"camera":[{"at":0,"scale":1.02,"x":0,"y":0},{"at":6.2,"scale":1.18,"x":-90,"y":-30,"dur":0.9}],"shakeAt":[3.3,9.1]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S28"] = tl;
+    })();
+  </script>
+</template>

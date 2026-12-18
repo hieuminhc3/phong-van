@@ -1,0 +1,39 @@
+{
+  "name": "phong-van",
+  "title": "Phong Vân — Coder Kể Chuyện",
+  "engine": "hyperframes",
+  "fps": 24,
+  "dirs": {
+    "characters": "nhan-vat",
+    "backgrounds": "boi-canh",
+    "audio": "audio",
+    "scripts": "kich-ban",
+    "video": "video"
+  },
+  "stage": {
+    "width": 1920,
+    "height": 1080,
+    "groundY": 950,
+    "xMin": 300,
+    "xMax": 1560,
+    "actorScale": 0.819,
+    "backgroundScale": 1.03
+  },
+  "characters": {
+    "exportScale": 2,
+    "outline": "#3A2418",
+    "renderers": [
+      "ve-nhan-vat/phong-van-cast.mjs"
+    ],
+    "manifest": "video/assets/data/characters-meta.json",
+    "profile": "ve-nhan-vat/README.md"
+  },
+  "backgrounds": {
+    "profile": "boi-canh/README.md"
+  },
+  "integration": {
+    "backgroundList": "video/assets/data/backgrounds.json",
+    "backgroundEffects": "video/assets/data/background-effects.json",
+    "defaultBackground": "giay-ke-o-kem"
+  }
+}

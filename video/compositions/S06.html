@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S06" data-width="1920" data-height="1080">
+    <div id="mount-S06" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S06");
+      const spec = {"id":"S06","duration":35.704,"seed":1185,"bg":"giay-ke-o-kem","header":{"badge":"HỒI 1","title":"Giải nghĩa 'Phong Vân' — Cách chơi chữ của Mã Vinh Thành"},"actors":[{"slug":"nhiep-phong","x":640,"showProp":false,"expr":"vui","enterAt":14,"enterFrom":"left","action":"idle","label":"PHONG (Gió)"},{"slug":"bo-kinh-van","x":1280,"flip":true,"showProp":false,"expr":"gian","enterAt":15.2,"enterFrom":"right","action":"guard","label":"VÂN (Mây)"}],"cards":[{"type":"hanzi-phong-van","at":1.8,"end":35.503699999999995}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":14,"scale":1.08,"x":0,"y":-15,"dur":1.6},{"at":26,"scale":1.14,"x":0,"y":-30,"dur":2}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S06"] = tl;
+    })();
+  </script>
+</template>

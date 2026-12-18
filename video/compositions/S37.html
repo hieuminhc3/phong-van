@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S37" data-width="1920" data-height="1080">
+    <div id="mount-S37" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S37");
+      const spec = {"id":"S37","duration":31.206,"seed":2332,"bg":"chien-truong-u-toi","header":{"badge":"HỒI 6 • PHẦN 3","title":"Thế hệ con cái — Vòng lặp mới đẫm máu cha ông","theme":"crimson"},"actors":[{"slug":"than-phong","x":480,"expr":"gian","action":"guard","label":"Thần Phong"},{"slug":"bo-thien","x":960,"expr":"binh-thuong","action":"guard","label":"Bộ Thiên"},{"slug":"dich-phong","x":1440,"flip":true,"expr":"vui","action":"idle","label":"Dịch Phong"}],"cards":[{"type":"gen-f2-tree","at":2,"end":31.0059}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":12,"scale":1.1,"x":0,"y":-20,"dur":2},{"at":22,"scale":1.02,"x":0,"y":0,"dur":1.8}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S37"] = tl;
+    })();
+  </script>
+</template>

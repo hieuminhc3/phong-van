@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S10" data-width="1920" data-height="1080">
+    <div id="mount-S10" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S10");
+      const spec = {"id":"S10","duration":16.727,"seed":1333,"bg":"tuyet-son-quyet-dau","header":{"badge":"HỒI 2 • ĐỒ ĐỆ #1","title":"Nhiếp Phong — Bắc Ẩm Cuồng Đao & Bệnh máu điên"},"actors":[{"slug":"nhiep-phong","x":640,"scale":0.9,"showProp":false,"expr":"binh-thuong","action":"idle","label":"Nhiếp Phong"},{"slug":"nhiep-nhan-vuong","x":1260,"flip":true,"expr":"binh-thuong","exprChanges":[{"at":8.5,"expr":"gian"}],"action":"attack","actionAt":9.2,"vfx":"anger","vfxAt":8.6,"label":"Nhiếp Nhân Vương"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":8.5,"scale":1.24,"x":-130,"y":-45,"dur":0.9}],"shakeAt":[9.45]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S10"] = tl;
+    })();
+  </script>
+</template>

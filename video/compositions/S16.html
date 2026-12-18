@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S16" data-width="1920" data-height="1080">
+    <div id="mount-S16" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S16");
+      const spec = {"id":"S16","duration":27.128,"seed":1555,"bg":"thien-ha-hoi-chieu-toi","header":{"badge":"HỒI 3 • ÂM MƯU","title":"Nỗi sợ của Hùng Bá & Quân cờ Khổng Từ","theme":"crimson"},"actors":[{"slug":"hung-ba","x":480,"expr":"buon","exprChanges":[{"at":6,"expr":"gian"}],"action":"guard","vfx":"sweat","vfxAt":1.2,"label":"Hùng Bá"},{"slug":"khong-tu","x":980,"expr":"vui","enterAt":11.5,"action":"idle","vfx":"heart","vfxAt":16.5,"label":"Khổng Từ"},{"slug":"bo-kinh-van","x":1420,"flip":true,"showProp":false,"expr":"gian","exprChanges":[{"at":17.5,"expr":"nham"}],"enterAt":14.5,"enterFrom":"right","action":"idle","label":"Bộ Kinh Vân"}],"camera":[{"at":0,"scale":1.26,"x":200,"y":-50},{"at":11.2,"scale":1,"x":0,"y":0,"dur":1.3},{"at":17.5,"scale":1.18,"x":-110,"y":-35,"dur":1.4}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S16"] = tl;
+    })();
+  </script>
+</template>

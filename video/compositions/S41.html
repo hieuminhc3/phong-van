@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S41" data-width="1920" data-height="1080">
+    <div id="mount-S41" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S41");
+      const spec = {"id":"S41","duration":15.08,"seed":2480,"bg":"bach-long-khe-thien-lac","header":{"badge":"KHÉP LẠI 20 NĂM","title":"Trận Bạch Long Khê & Vô Danh an nghỉ thôn Thiên Lạc"},"actors":[{"slug":"nhiep-phong","x":480,"showProp":true,"expr":"gian","exitAt":7.5},{"slug":"bo-kinh-van","x":780,"showProp":true,"expr":"gian","exitAt":7.5},{"slug":"lien-thanh-chi","x":1360,"flip":true,"expr":"ngac-nhien","action":"faint","actionAt":4.5,"exitAt":7.5},{"slug":"vo-danh-gia","x":960,"expr":"nham","enterAt":7.8,"action":"idle","label":"Vô Danh — Thôn Thiên Lạc"}],"camera":[{"at":0,"scale":1.06,"x":0,"y":-15},{"at":7.8,"scale":1.15,"x":0,"y":-25,"dur":1.5},{"at":11.5,"scale":1,"x":0,"y":0,"dur":2}],"shakeAt":[4.2]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S41"] = tl;
+    })();
+  </script>
+</template>

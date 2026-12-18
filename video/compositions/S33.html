@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S33" data-width="1920" data-height="1080">
+    <div id="mount-S33" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S33");
+      const spec = {"id":"S33","duration":16.603,"seed":2184,"bg":"thien-mon-bang-tuyet","header":{"badge":"ĐỒ LONG","title":"Bảy thần binh giết rồng — Long Nguyên vỡ bảy mảnh"},"actors":[{"slug":"nhiep-phong","x":480,"showProp":true,"expr":"gian","action":"attack","actionAt":6.8},{"slug":"bo-kinh-van","x":820,"showProp":true,"expr":"gian","action":"attack","actionAt":7},{"slug":"de-thich-thien","x":1400,"flip":true,"expr":"gian","exprChanges":[{"at":10.2,"expr":"ngac-nhien"}],"action":"defeat","actionAt":10.4,"label":"Đế Thích Thiên"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":7,"scale":1.16,"x":0,"y":-25,"dur":1}],"shakeAt":[7.2,10.5]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S33"] = tl;
+    })();
+  </script>
+</template>

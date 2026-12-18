@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S03" data-width="1920" data-height="1080">
+    <div id="mount-S03" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S03");
+      const spec = {"id":"S03","duration":22.389,"seed":1074,"bg":"tiem-truyen-van-phong","header":{"badge":"CODER KỂ CHUYỆN","title":"Phong Vân (1989) — Tác giả Mã Vinh Thành","chips":[{"text":"1989","activeAt":12.5},{"text":"Hơn 20 năm","activeAt":15},{"text":"3 Phần • 600+ Kỳ","activeAt":17.5}]},"actors":[{"slug":"coder-ke-chuyen","x":580,"expr":"vui","exprChanges":[{"at":11,"expr":"binh-thuong"}],"action":"talk","label":"Coder Kể Chuyện"},{"slug":"hoc-sinh-doc-truyen","x":1280,"flip":true,"expr":"vui","exprChanges":[{"at":8.5,"expr":"ngac-nhien"}],"action":"bounce","enterAt":3.5,"enterFrom":"right","vfx":"!","vfxAt":8.6,"label":"Thế hệ 8x, 9x"}],"camera":[{"at":0,"scale":1.15,"x":150,"y":-35},{"at":3.4,"scale":1,"x":0,"y":0,"dur":1.2},{"at":12,"scale":1.08,"x":-40,"y":-15,"dur":1.8}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S03"] = tl;
+    })();
+  </script>
+</template>

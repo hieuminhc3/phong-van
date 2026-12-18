@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S23" data-width="1920" data-height="1080">
+    <div id="mount-S23" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S23");
+      const spec = {"id":"S23","duration":30.045,"seed":1814,"bg":"co-thu-tien-tri","header":{"badge":"HỒI 4 • QUY MÔ QUỐC GIA","title":"Tuyệt Vô Thần & Tuyệt Tâm xâm nhập Trung Nguyên"},"actors":[{"slug":"vo-danh","x":380,"scale":0.9,"expr":"gian","enterAt":18,"action":"guard"},{"slug":"nhiep-phong","x":640,"scale":0.9,"showProp":true,"expr":"gian","enterAt":18.5,"action":"guard"},{"slug":"tuyet-vo-than","x":1220,"flip":true,"expr":"gian","action":"guard","label":"Tuyệt Vô Thần"},{"slug":"tuyet-tam","x":1540,"flip":true,"scale":0.92,"expr":"binh-thuong","enterAt":14,"enterFrom":"right","label":"Tuyệt Tâm"}],"cards":[{"type":"dragon-vein-map","at":10,"end":18.2}],"camera":[{"at":0,"scale":1.15,"x":-110,"y":-25},{"at":10,"scale":1,"x":0,"y":0,"dur":1.4},{"at":19,"scale":1.06,"x":0,"y":-15,"dur":1.8}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S23"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,24 @@
+# Python virtual environment & cache
+.venv/
+**/__pycache__/
+*.pyc
+
+# Node & HyperFrames build/preview caches
+node_modules/
+video/.hyperframes/
+
+# Windows directory junctions inside video/assets (re-link to nhan-vat, boi-canh, audio)
+video/assets/characters
+video/assets/backgrounds
+video/assets/audio
+
+# Background draft & preview-check outputs
+boi-canh/_nhap/
+
+# Large uncompressed WAV masters (>100MB GitHub limit; regenerate from giong-doc/*.mp3 & tools/generate-bgm-sfx.py)
+audio/*.wav
+
+# Rendered final videos & OS junk
+*.mp4
+.DS_Store
+Thumbs.db

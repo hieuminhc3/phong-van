@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S26" data-width="1920" data-height="1080">
+    <div id="mount-S26" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S26");
+      const spec = {"id":"S26","duration":36.87,"seed":1925,"bg":"lang-van-quat-hang-da","header":{"badge":"TÂM LÝ NHÂN VẬT","title":"Người cả đời chạy khỏi dòng máu của cha mình"},"actors":[{"slug":"nhiep-phong","x":600,"showProp":false,"expr":"buon","exprChanges":[{"at":28,"expr":"ngac-nhien"}],"action":"idle","vfx":"!","vfxAt":28.2,"label":"Nhiếp Phong"},{"slug":"nhiep-nhan-vuong","x":1320,"flip":true,"opacity":0.72,"expr":"gian","action":"guard","label":"Cái bóng trong gương"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":12,"scale":1.14,"x":80,"y":-25,"dur":2},{"at":26.5,"scale":1.26,"x":0,"y":-45,"dur":1.4}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S26"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S38" data-width="1920" data-height="1080">
+    <div id="mount-S38" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S38");
+      const spec = {"id":"S38","duration":22.669,"seed":2369,"bg":"kiem-phong-nut-troi","header":{"badge":"KIẾM PHONG","title":"Tuyệt Tâm 'Chủ Công' & Quyết đấu mở cửa Kiếm Giới","theme":"dark"},"actors":[{"slug":"tuyet-tam","x":960,"expr":"vui","exitAt":7.4,"label":"Tuyệt Tâm ('Chủ Công')"},{"slug":"vo-danh-gia","x":560,"expr":"nham","enterAt":7.6,"action":"attack","actionAt":9,"label":"Vô Danh"},{"slug":"mo-ung-hung","x":1360,"flip":true,"expr":"gian","enterAt":7.6,"action":"faint","actionAt":11.8,"label":"Mộ Ứng Hùng"}],"camera":[{"at":0,"scale":1.18,"x":0,"y":-35},{"at":7.5,"scale":1,"x":0,"y":0,"dur":0.9},{"at":14.5,"scale":1.14,"x":0,"y":-30,"dur":1.6}],"shakeAt":[9.3,14.8]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S38"] = tl;
+    })();
+  </script>
+</template>

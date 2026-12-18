@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "slug": "dong-nghiep-van-phong",
+  "name": "Đồng nghiệp công sở",
+  "role": "Nhân viên văn phòng / Dev",
+  "episodeRef": "Hồi 1, 3, 5 (S09, S18, S35)",
+  "isHumanoid": true,
+  "scaleFactor": 2,
+  "headDiameterPx": 386,
+  "palette": {
+    "outline": "#3A2418",
+    "skin": "#fde4dc",
+    "background": "#f7f6f1",
+    "backgroundGrid": "#ecebe6",
+    "primary": "#64748b",
+    "secondary": "#334155",
+    "accent": "#94a3b8",
+    "hemDark": "#1e293b",
+    "hair": "#262322",
+    "prop": ""
+  },
+  "traits": [
+    "Áo công sở xám xanh",
+    "Áo vest / sơ mi gọn"
+  ],
+  "prop": {
+    "name": "",
+    "angleDeg": 12,
+    "thicknessD": 0.1,
+    "touchesGround": false
+  },
+  "look": {
+    "hair": "cap",
+    "beard": false
+  },
+  "costume": {
+    "style": "folk",
+    "skip": [
+      "scroll"
+    ]
+  },
+  "proportions": {
+    "headDiameterD": 1,
+    "bodyHeightD": 1.17,
+    "bodyTopWidthD": 0.66,
+    "bodyBottomWidthD": 0.86,
+    "bodyTopRadiusD": 0.09,
+    "bodyBottomRadiusD": 0.12,
+    "headOverlapTopD": 0.06,
+    "headOffsetXD": 0.15,
+    "faceOffsetXD": 0.125,
+    "hemHeightD": 0.22,
+    "beltThicknessD": 0.14,
+    "beltPositionRatio": 0.5,
+    "outlineBodyD": 0.031,
+    "outlineEyeBrowD": 0.035,
+    "maskSmoothGaussianD": 0.011,
+    "handDiameterD": 0.28,
+    "handOffsetFromHeadXD": 0.5,
+    "multiCharacterSpacingD": 2.7
+  },
+  "expressions": [
+    "binh-thuong",
+    "vui",
+    "gian",
+    "buon",
+    "ngac-nhien",
+    "nham"
+  ],
+  "animation": {
+    "sourceFps": 24,
+    "targetFps": 30,
+    "breathingCycleFrames24": 48,
+    "breathingScaleYMax": 1.03,
+    "blinkIntervalFrames24": [
+      60,
+      96
+    ],
+    "expressionMinHoldFrames24": 8,
+    "headLagFrames24": 2,
+    "secondaryLagFrames24": [
+      3,
+      4
+    ],
+    "squashNormal": [
+      0.92,
+      1.08
+    ],
+    "squashStrong": [
+      0.78,
+      1.25
+    ],
+    "shadowSizeD": [
+      0.8,
+      0.15
+    ]
+  }
+}

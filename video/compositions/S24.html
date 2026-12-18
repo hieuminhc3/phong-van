@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S24" data-width="1920" data-height="1080">
+    <div id="mount-S24" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S24");
+      const spec = {"id":"S24","duration":27.584,"seed":1851,"bg":"co-thu-tien-tri","tint":"rgba(48, 16, 16, 0.14)","header":{"badge":"LONG CỐT","title":"Thiên Hoàng Đông Doanh & Âm mưu chặt Long Mạch","theme":"crimson"},"actors":[{"slug":"tuyet-vo-than","x":660,"expr":"gian","action":"guard","label":"Quân tiên phong"},{"slug":"thien-hoang","x":1260,"flip":true,"scale":1.08,"expr":"gian","action":"attack","actionAt":12,"label":"Thiên Hoàng Đông Doanh"}],"cards":[{"type":"dragon-vein-map","at":3,"end":27.3836}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":11.5,"scale":1.18,"x":-80,"y":-30,"dur":1.5},{"at":20,"scale":1.05,"x":0,"y":-10,"dur":1.8}],"shakeAt":[12.3]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S24"] = tl;
+    })();
+  </script>
+</template>

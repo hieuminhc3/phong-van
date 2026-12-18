@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S39" data-width="1920" data-height="1080">
+    <div id="mount-S39" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S39");
+      const spec = {"id":"S39","duration":19.776,"seed":2406,"bg":"ho-luan-khuyen-dem","header":{"badge":"HỒ LUÂN KHUYÊN","title":"Đánh Thập Ma — Nhưng người gác cổng nay đã già","theme":"dark"},"actors":[{"slug":"vo-danh-gia","x":640,"expr":"buon","action":"guard","label":"Vô Danh (Đã già)"},{"slug":"sat-thu-bong-den","x":1180,"flip":true,"expr":"gian","action":"attack","actionAt":3,"exitAt":10.5,"label":"Thập Ma"},{"slug":"dich-phong","x":1440,"flip":true,"expr":"vui","enterAt":6.8,"enterFrom":"right","label":"Dịch Phong"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":10.5,"scale":1.24,"x":140,"y":-45,"dur":1.5}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S39"] = tl;
+    })();
+  </script>
+</template>

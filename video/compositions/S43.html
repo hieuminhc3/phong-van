@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S43" data-width="1920" data-height="1080">
+    <div id="mount-S43" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S43");
+      const spec = {"id":"S43","duration":37.636,"seed":2554,"bg":"dark-ide-coder","header":{"badge":"LỜI TIÊN TRI TỰ ỨNG NGHIỆM","title":"Nỗi sợ tạo ra sự phản bội — Hiện tượng Retry Storm","theme":"dark"},"actors":[{"slug":"coder-ke-chuyen","x":520,"expr":"binh-thuong","exprChanges":[{"at":19,"expr":"ngac-nhien"}],"action":"talk","label":"Client (Retry liên tục)"},{"slug":"hung-ba","x":1400,"flip":true,"expr":"gian","exprChanges":[{"at":27.5,"expr":"ngac-nhien"}],"action":"defeat","actionAt":28,"vfx":"!","vfxAt":27.6,"label":"Server (Quá tải thật!)"}],"cards":[{"type":"retry-storm-ide","at":16.5,"end":37.436299999999996}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":16.5,"scale":1.06,"x":0,"y":-15,"dur":1.4},{"at":27.5,"scale":1.2,"x":-90,"y":-35,"dur":0.6}],"shakeAt":[27.8]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S43"] = tl;
+    })();
+  </script>
+</template>

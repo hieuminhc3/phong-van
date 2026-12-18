@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S25" data-width="1920" data-height="1080">
+    <div id="mount-S25" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S25");
+      const spec = {"id":"S25","duration":19.047,"seed":1888,"bg":"lang-van-quat-hang-da","header":{"badge":"CÚ LẬT PHẦN 1","title":"Ma Đao + Máu Điên = Nhiếp Phong Nhập Ma","theme":"crimson"},"actors":[{"slug":"nhiep-phong","x":640,"showProp":true,"expr":"buon","exitAt":10.2,"label":"Nhiếp Phong"},{"slug":"nhiep-phong-nhap-ma","x":640,"showProp":true,"expr":"gian","enterAt":10.3,"action":"attack","actionAt":11.2,"label":"PHONG NHẬP MA"},{"slug":"thien-hoang","x":1320,"flip":true,"expr":"vui","enterAt":13,"enterFrom":"right","label":"Thiên Hoàng"}],"cards":[{"type":"nhap-ma-formula","at":7.5,"end":18.846600000000002}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":10.2,"scale":1.26,"x":140,"y":-45,"dur":0.5,"ease":"power4.out"},{"at":13.5,"scale":1.04,"x":0,"y":0,"dur":1.2}],"shakeAt":[10.4,11.5]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S25"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,20 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+  </style>
+  <div id="root" data-composition-id="S09" data-width="1920" data-height="1080">
+    <div id="mount-S09" style="position:absolute;inset:0;overflow:hidden;"></div>
+  </div>
+  <script>
+    (() => {
+      const rootEl = document.getElementById("mount-S09");
+      const spec = {"id":"S09","duration":28.135,"seed":1296,"bg":"giay-ke-o-kem","header":{"badge":"GÓC NHÌN CODER","title":"Chỉ nghe phần mình muốn nghe — Ví dụ đi khám sức khỏe"},"actors":[{"slug":"coder-ke-chuyen","x":520,"expr":"binh-thuong","exprChanges":[{"at":14.5,"expr":"vui"}],"action":"talk","label":"Coder Kể Chuyện"},{"slug":"dong-nghiep-van-phong","x":1360,"flip":true,"expr":"vui","enterAt":13.5,"enterFrom":"right","action":"bounce","label":"Bệnh nhân vui tính"}],"cards":[{"type":"health-check-gag","at":13.8,"end":27.9346}],"camera":[{"at":0,"scale":1.12,"x":120,"y":-25},{"at":7.5,"scale":1.02,"x":40,"y":0,"dur":1.4},{"at":13.8,"scale":1,"x":0,"y":0,"dur":1}]};
+      const tl = window.ChibiStage.buildScene(rootEl, spec);
+      window.__timelines["S09"] = tl;
+    })();
+  </script>
+</template>
