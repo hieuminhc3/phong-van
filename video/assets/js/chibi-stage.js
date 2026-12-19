@@ -6,17 +6,6 @@
  * - hyperframes contract: Không Date.now(), không unseeded Math.random(), không repeat:-1, không xung đột CSS transform
  */
 window.ChibiStage = (() => {
-  function mulberry32(seed) {
-    let a = seed >>> 0;
-    return () => {
-      a |= 0;
-      a = (a + 0x6d2b79f5) | 0;
-      let t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-
   const EXPR_LIST = ["binh-thuong", "vui", "gian", "buon", "ngac-nhien", "nham"];
   const MOUTH_BY_EXPR = {
     "vui": "cuoi",
@@ -210,7 +199,7 @@ window.ChibiStage = (() => {
       const tx = (mv.x ?? posX) - bodyPivot.x;
       const ty = (mv.y ?? posY) - groundYMeta;
       const ts = (mv.scale ?? actorSpec.scale ?? 1) * stageCfg.actorScale * (193 / meta.headDiameterPx);
-      tl.to(root, { x: tx, y: ty, scale: ts, duration: mv.dur ?? 0.65, ease: "power2.inOut" }, mv.at);
+      tl.to(root, { x: tx, y: ty, scale: ts, ...(mv.roll == null ? {} : {rotation: mv.roll}), duration: mv.dur ?? 0.65, ease: mv.ease || "power2.inOut" }, mv.at);
     }
 
     // --- Khởi tạo & cắt thẳng biểu cảm (giữ ≥ 0.35s) ---
@@ -238,6 +227,8 @@ window.ChibiStage = (() => {
       const blinkOffset = 1.6 + ((posX % 17) / 17) * 1.4;
       for (let bt = blinkOffset; bt < sceneDur - 0.4; bt += 3.2) {
         // Xác định biểu cảm đang hoạt động tại bt
+        // A scheduled blink must not restore the previous eyes after a change of expression.
+        if (actorSpec.exprChanges?.some(c => Math.abs(c.at-bt) < .18)) continue;
         let cur = initExpr;
         for (const chg of actorSpec.exprChanges || []) {
           if (chg.at <= bt) cur = chg.expr;
@@ -261,7 +252,7 @@ window.ChibiStage = (() => {
         tl.to(shadowImg, { scaleX: 1, opacity: 0.9, duration: seg, ease: "sine.inOut" }, t + seg);
       }
     } else if (act === "defeat" || act === "faint") {
-      const angle = act === "faint" ? -13.5 : -6.5;
+      const angle = actorSpec.fallAngle ?? (act === "faint" ? -50 : -16);
       const at = actorSpec.actionAt ?? 0.5;
       tl.fromTo(poseGroup, { rotation: 0 }, { rotation: angle, duration: 0.55, ease: "back.out(1.4)" }, at);
       tl.fromTo(headGroup, { rotation: 0 }, { rotation: angle * 0.5, duration: 0.55, ease: "back.out(1.2)" }, at + 0.08);
@@ -280,7 +271,8 @@ window.ChibiStage = (() => {
     // --- Preset diễn xuất tiết chế (Burst & Rest) chạy độc lập trên poseGroup ---
     if (act === "attack") {
       const at = actorSpec.actionAt ?? 0.6;
-      for (let t = at; t < sceneDur - 1.2; t += 3.8) {
+      for (const t of actorSpec.strikes || [at]) {
+        if (t < 0 || t >= sceneDur - 0.35) continue;
         tl.to(poseGroup, { rotation: -6, scaleX: 0.94, scaleY: 1.06, duration: 0.22, ease: "power2.in" }, t);
         tl.to(poseGroup, { rotation: 9, scaleX: 1.08, scaleY: 0.93, duration: 0.16, ease: "power4.out" }, t + 0.22);
         tl.to(poseGroup, { rotation: 0, scaleX: 1, scaleY: 1, duration: 0.42, ease: "power2.out" }, t + 0.38);
@@ -318,74 +310,12 @@ window.ChibiStage = (() => {
       tl.fromTo(comicEl, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2)" }, vAt);
     }
 
-    return root;
-  }
-
-  /**
-   * Hiệu ứng môi trường nhẹ theo bối cảnh (deterministic, không dùng Math.random() thô)
-   */
-  function mountAmbientVfx(container, effectType, sceneDur, tl, seed) {
-    if (!effectType || effectType === "none" || effectType === "code-grid") return;
-    const rng = mulberry32(seed);
-    const count = effectType === "clouds-slow" ? 5 : 14;
-
-    for (let i = 0; i < count; i += 1) {
-      const p = el("div", "ambient-particle", { "data-layout-ignore": "true" });
-      const sx = Math.round(rng() * 1920);
-      const sy = Math.round(rng() * 880);
-      let dx = 120;
-      let dy = 60;
-
-      if (effectType === "clouds-slow" || effectType === "wind-clouds" || effectType === "storm-mist" || effectType === "mist-low") {
-        const w = 240 + Math.round(rng() * 220);
-        const h = 44 + Math.round(rng() * 34);
-        p.style.width = `${w}px`;
-        p.style.height = `${h}px`;
-        p.style.borderRadius = "999px";
-        p.style.background = effectType === "storm-mist"
-          ? "rgba(42, 48, 66, 0.26)"
-          : effectType === "mist-low"
-            ? "rgba(210, 224, 238, 0.20)"
-            : "rgba(255, 250, 238, 0.28)";
-        dx = effectType === "wind-clouds" ? 360 : 140;
-        dy = 0;
-      } else if (effectType === "snow-drift" || effectType === "dust-gold" || effectType === "mystic-sparks" || effectType === "embers-dark" || effectType === "ash-dark") {
-        const sz = 7 + Math.round(rng() * 9);
-        p.style.width = `${sz}px`;
-        p.style.height = `${sz}px`;
-        p.style.borderRadius = "50%";
-        p.style.background = effectType === "snow-drift" ? "rgba(245,250,255,0.78)"
-          : effectType === "dust-gold" ? "rgba(232,185,49,0.55)"
-          : effectType === "mystic-sparks" ? "rgba(192,132,252,0.72)"
-          : effectType === "embers-dark" ? "rgba(249,115,22,0.78)"
-          : "rgba(156,163,175,0.45)";
-        dx = (rng() - 0.5) * 140;
-        dy = effectType === "embers-dark" || effectType === "mystic-sparks" ? -240 : 210;
-      } else if (effectType === "leaves-fall" || effectType === "petals-light") {
-        p.style.width = "18px";
-        p.style.height = "10px";
-        p.style.borderRadius = "10px 0 10px 0";
-        p.style.background = effectType === "petals-light" ? "rgba(255,240,245,0.85)" : "rgba(116,158,92,0.75)";
-        dx = 160;
-        dy = 260;
-      } else if (effectType === "water-shimmer") {
-        p.style.width = "64px";
-        p.style.height = "4px";
-        p.style.borderRadius = "4px";
-        p.style.background = "rgba(255,252,240,0.45)";
-        dx = 60;
-        dy = 0;
-      }
-
-      container.appendChild(p);
-      const startY = effectType === "mist-low" ? 760 + Math.round(rng() * 180) : sy;
-      tl.fromTo(
-        p,
-        { x: sx, y: startY, opacity: 0.25 },
-        { x: sx + dx, y: startY + dy, opacity: 0.85, duration: sceneDur, ease: "none" },
-        0
-      );
+    if (actorSpec.airborne) gsap.set(shadowImg,{opacity:0});
+    if (actorSpec.vfx && comicEl) {
+      const off = (actorSpec.vfxAt ?? 0.35) + 1.8;
+      if (off < sceneDur - .25) tl.to(comicEl,{opacity:0,duration:.2},off);
     }
+    return root;
   }
 
   /**
@@ -416,15 +346,14 @@ window.ChibiStage = (() => {
     }
     cam.appendChild(bgWrap);
 
-    // Ambient VFX
-    const ambient = el("div", "ambient-layer", { "data-layout-ignore": "true" });
-    const vfxKind = spec.ambient ?? data.bgEffects[spec.bg] ?? "none";
-    mountAmbientVfx(ambient, vfxKind, dur, tl, spec.seed || 101);
-    cam.appendChild(ambient);
-
     // Actors layer (nằm TRONG CameraRig để triệt tiêu foot-sliding!)
     const actorsLayer = el("div", "stage-actors", { "data-layout-ignore": "true" });
+    const hosts = [];
     for (const actorSpec of spec.actors || []) {
+      if (actorSpec.slug === "coder-ke-chuyen") {
+        hosts.push(actorSpec);
+        continue;
+      }
       mountActor(actorsLayer, actorSpec, dur, tl, stageCfg);
     }
     cam.appendChild(actorsLayer);
@@ -463,79 +392,15 @@ window.ChibiStage = (() => {
       viewport.appendChild(gfxSlot);
     }
 
-    // Cinematic Wuxia Combat VFX synced to every shakeAt impact cue (blade qi slash + shockwave + speed lines + flash)
-    if (spec.shakeAt && spec.shakeAt.length) {
-      const vfxLayer = el("div", "wuxia-vfx-layer", { "data-layout-ignore": "true" });
-      const bg = spec.bg || "";
-      const palette =
-        bg === "tuyet-son-quyet-dau" || bg === "thien-mon-bang-tuyet"
-          ? { core: "#e6fbff", glow: "#5cd6ff", flash: "rgba(180,242,255,0.28)" }
-          : bg === "kiem-phong-nut-troi" || bg === "ho-luan-khuyen-dem"
-            ? { core: "#f5e8ff", glow: "#c084fc", flash: "rgba(216,180,254,0.26)" }
-            : bg === "lang-van-quat-hang-da" || bg === "chien-truong-u-toi" || bg === "thien-ha-hoi-chieu-toi" || bg === "dark-ide-coder"
-              ? { core: "#fff2d6", glow: "#ff5a47", flash: "rgba(255,120,80,0.26)" }
-              : { core: "#fff9e0", glow: "#f5b83d", flash: "rgba(255,232,160,0.24)" };
-
-      spec.shakeAt.forEach((sAt, idx) => {
-        const flipSlash = idx % 2 === 1;
-        // 1. Curved sweeping Wuxia Blade Qi Slash
-        const slash = el("div", "wuxia-slash", { "data-layout-ignore": "true" });
-        slash.style.transformOrigin = "960px 640px";
-        slash.innerHTML = `<svg viewBox="0 0 1920 1080" width="1920" height="1080">
-          <g transform="${flipSlash ? "translate(1920,0) scale(-1,1)" : ""}">
-            <path d="M280 790 Q940 310 1660 520 Q1000 430 330 835 Z" fill="${palette.glow}" opacity="0.62"/>
-            <path d="M360 770 Q960 355 1590 525 Q990 420 400 802 Z" fill="${palette.core}" opacity="0.95"/>
-          </g>
-        </svg>`;
-        vfxLayer.appendChild(slash);
-        gsap.set(slash, { opacity: 0, scale: 0.72, rotation: flipSlash ? 6 : -6 });
-        tl.to(slash, { opacity: 1, scale: 1.06, rotation: 0, duration: 0.11, ease: "power3.out" }, sAt - 0.03)
-          .to(slash, { opacity: 0, scale: 1.24, duration: 0.34, ease: "power2.out" }, sAt + 0.08);
-
-        // 2. Expanding Shockwave Ring
-        const ring = el("div", "wuxia-shockwave", { "data-layout-ignore": "true" });
-        ring.style.transformOrigin = "960px 670px";
-        ring.innerHTML = `<svg viewBox="0 0 1920 1080" width="1920" height="1080">
-          <ellipse cx="960" cy="670" rx="220" ry="92" fill="none" stroke="${palette.glow}" stroke-width="14" opacity="0.85"/>
-          <ellipse cx="960" cy="670" rx="185" ry="74" fill="none" stroke="${palette.core}" stroke-width="6" opacity="0.95"/>
-        </svg>`;
-        vfxLayer.appendChild(ring);
-        gsap.set(ring, { opacity: 0, scale: 0.45 });
-        tl.to(ring, { opacity: 0.92, scale: 1.15, duration: 0.14, ease: "power2.out" }, sAt)
-          .to(ring, { opacity: 0, scale: 2.15, duration: 0.38, ease: "power2.out" }, sAt + 0.14);
-
-        // 3. Radial Anime Speed Lines around outer frame
-        const speed = el("div", "wuxia-speedlines", { "data-layout-ignore": "true" });
-        const rays = [];
-        for (let k = 0; k < 24; k += 1) {
-          const ang = (k / 24) * Math.PI * 2;
-          const x1 = (960 + Math.cos(ang) * 700).toFixed(0);
-          const y1 = (540 + Math.sin(ang) * 430).toFixed(0);
-          const x2 = (960 + Math.cos(ang) * 1140).toFixed(0);
-          const y2 = (540 + Math.sin(ang) * 720).toFixed(0);
-          rays.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${palette.core}" stroke-width="${k % 2 === 0 ? 5 : 3}" stroke-linecap="round" opacity="0.65"/>`);
-        }
-        speed.innerHTML = `<svg viewBox="0 0 1920 1080" width="1920" height="1080">${rays.join("")}</svg>`;
-        vfxLayer.appendChild(speed);
-        gsap.set(speed, { opacity: 0, scale: 1.08 });
-        tl.to(speed, { opacity: 0.68, scale: 1.0, duration: 0.09, ease: "power2.out" }, sAt - 0.02)
-          .to(speed, { opacity: 0, scale: 0.96, duration: 0.42, ease: "power2.in" }, sAt + 0.10);
-
-        // 4. Crisp Impact Flash
-        const flash = el("div", "wuxia-flash", { "data-layout-ignore": "true" });
-        flash.style.background = `radial-gradient(circle at 50% 58%, ${palette.flash}, rgba(0,0,0,0) 72%)`;
-        vfxLayer.appendChild(flash);
-        gsap.set(flash, { opacity: 0 });
-        tl.to(flash, { opacity: 1, duration: 0.06, ease: "power2.out" }, sAt)
-          .to(flash, { opacity: 0, duration: 0.22, ease: "power2.out" }, sAt + 0.06);
-      });
-
-      viewport.appendChild(vfxLayer);
-    }
-
     // Top Story Overlay header disabled by user request (no top title banner)
 
     rootEl.appendChild(viewport);
+    const backgrounds = window.Director.mount({ viewport, cam, bgWrap, actorsLayer, spec, tl });
+    window.EnvironmentStage.mount({ backgrounds, cam, actorsLayer, spec, tl });
+    if (hosts.length) {
+      const study = window.Storyteller.mount({viewport, spec, tl, hosts});
+      if (spec.id === "S47") study.appendChild(actorsLayer);
+    }
 
     // --- CameraRig multi-beat choreography (luôn giữ nhịp chuyển đổi <= 6-8s/beat) ---
     gsap.set(bgWrap, { scale: stageCfg.backgroundScale, x: 0, y: 0 });
@@ -545,6 +410,7 @@ window.ChibiStage = (() => {
     ];
 
     const firstCam = camBeats[0];
+    gsap.set(bgWrap,{x:-.12*firstCam.x,y:-.08*firstCam.y});
     gsap.set(cam, { scale: firstCam.scale ?? 1, x: firstCam.x ?? 0, y: firstCam.y ?? 0 });
     for (let i = 1; i < camBeats.length; i += 1) {
       const b = camBeats[i];
@@ -560,10 +426,11 @@ window.ChibiStage = (() => {
         [14, -8], [-12, 7], [9, -5], [-6, 4], [3, -2], [0, 0]
       ];
       steps.forEach(([sx, sy], idx) => {
-        tl.to(viewport, { x: sx, y: sy, duration: 0.075, ease: "power1.out" }, sAt + idx * 0.075);
+        tl.to(viewport, { x: sx, y: sy, scale: idx === 5 ? 1 : 1.02, duration: 0.075, ease: "power1.out" }, sAt + idx * 0.075);
       });
     }
 
+    window.Cinema.mount({viewport,cam,actorsLayer,spec,tl});
     // Neo tổng độ dài timeline cảnh để không giữ ngắn hơn slot
     tl.set({}, {}, Math.max(0.05, dur - 0.02));
     return tl;

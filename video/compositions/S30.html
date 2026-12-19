@@ -12,7 +12,7 @@
   <script>
     (() => {
       const rootEl = document.getElementById("mount-S30");
-      const spec = {"id":"S30","duration":26.614,"seed":2073,"bg":"vach-nui-bien-may","header":{"badge":"DƯ ÂM PHẦN 1","title":"Mây che cho gió, rồi tan đi"},"actors":[{"slug":"nhiep-phong","x":740,"showProp":false,"expr":"buon","action":"idle","label":"Gió (Nhiếp Phong)"},{"slug":"bo-kinh-van","x":1220,"flip":true,"showProp":false,"opacity":0.72,"expr":"nham","action":"float","label":"Mây (Bộ Kinh Vân)"}],"camera":[{"at":0,"scale":1.12,"x":0,"y":-20},{"at":10,"scale":1,"x":0,"y":0,"dur":3}]};
+      const spec = {"id":"S30","duration":26.614,"seed":2073,"bg":"vach-nui-bien-may","actors":[{"slug":"nhiep-phong","x":740,"showProp":false,"expr":"buon","action":"idle","label":"Gió (Nhiếp Phong)","exprChanges":[]},{"slug":"bo-kinh-van","x":1220,"flip":true,"showProp":false,"opacity":0.54,"expr":"nham","action":"float","label":"Mây (Bộ Kinh Vân)","enterAt":6.19,"exitAt":23.69,"exprChanges":[]}],"camera":[{"at":0,"dur":0,"scale":1.33,"x":196,"y":-110,"ease":"power3.out"},{"at":0,"dur":6.5,"scale":1.08,"x":35,"y":-27,"ease":"sine.inOut"},{"at":6.5,"dur":6.5,"scale":1.17,"x":-69,"y":-57,"ease":"sine.inOut"},{"at":13,"dur":6,"scale":1.21,"x":-129,"y":-70,"ease":"sine.inOut"},{"at":19,"dur":4.5,"scale":1.09,"x":13,"y":-30,"ease":"sine.inOut"},{"at":23.5,"dur":3.114,"scale":1.03,"x":0,"y":-10,"ease":"sine.inOut"}],"beats":[],"shakeAt":[],"slashes":[],"incoming":"smoke","outgoing":"paper","film":[]};
       const tl = window.ChibiStage.buildScene(rootEl, spec);
       window.__timelines["S30"] = tl;
     })();

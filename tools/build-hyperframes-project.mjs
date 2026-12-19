@@ -1,10 +1,7 @@
-/**
- * Biên dịch toàn bộ dự án HyperFrames (video/):
- * - Đọc kich-ban/timeline.json (47 cảnh, 1252.38s @ 24fps) & kich-ban/subtitles.srt
- * - Xuất video/compositions/S01.html .. S47.html (sub-compositions chuẩn <template>)
- * - Xuất video/compositions/captions.html (track phụ đề khớp 364 câu thoại)
- * - Xuất video/index.html (root composition mount đủ 47 cảnh + captions + voiceover_master.wav + BGM/SFX nếu có)
- */
+import {fullNarration} from "./full-narration.mjs";
+import {speechTrack} from "./storyteller-voice.mjs";
+import {cinema} from "./cinema.mjs";
+import { direct } from "./director.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,13 +13,14 @@ const VIDEO_DIR = path.join(ROOT, "video");
 const COMP_DIR = path.join(VIDEO_DIR, "compositions");
 fs.mkdirSync(COMP_DIR, { recursive: true });
 
-const timeline = JSON.parse(fs.readFileSync(path.join(ROOT, "kich-ban/timeline.json"), "utf8"));
+const timeline = JSON.parse(fs.readFileSync(path.join(ROOT, "kich-ban/ban-dung/timeline.json"), "utf8"));
 const totalDur = Number(timeline.total_duration_sec.toFixed(3));
 
 const byId = {};
 for (const s of timeline.scenes) byId[s.id] = s;
 
 const specs = buildSceneSpecs(byId);
+for (const scene of timeline.scenes) direct(specs[scene.id], scene);
 
 // Verify all 47 scenes have specs & all 30 characters are accounted for
 const usedChars = new Set();
@@ -35,16 +33,20 @@ for (const s of timeline.scenes) {
 }
 console.log(`Verified ${timeline.scenes.length} scenes | ${usedChars.size} unique characters | ${usedBgs.size} unique backgrounds`);
 
+const hostScenes = [];
 // 1. Write 47 sub-compositions S01.html .. S47.html
 for (let idx = 0; idx < timeline.scenes.length; idx += 1) {
   const s = timeline.scenes[idx];
   const sp = specs[s.id];
   const scenePayload = {
     id: s.id,
-    duration: Number(s.duration_sec.toFixed(3)),
+    duration: Number((Number(s.end_sec.toFixed(3))-Number(s.start_sec.toFixed(3))).toFixed(3)),
     seed: 1000 + idx * 37,
     ...sp
   };
+  cinema(scenePayload);
+  fullNarration(scenePayload, s, timeline.sentences);
+  if (scenePayload.actors.some(a=>a.slug==="coder-ke-chuyen")) hostScenes.push(s);
   const jsonSafe = JSON.stringify(scenePayload).replace(/<\//g, "<\\/");
   const html = `<template>
   <style>
@@ -69,6 +71,8 @@ for (let idx = 0; idx < timeline.scenes.length; idx += 1) {
 `;
   fs.writeFileSync(path.join(COMP_DIR, `${s.id}.html`), html, "utf8");
 }
+const voice = speechTrack(path.join(ROOT,timeline.audio_master),hostScenes,timeline.fps);
+fs.writeFileSync(path.join(VIDEO_DIR,"assets/data/storyteller-voice.js"),"window.StorytellerVoice="+JSON.stringify(voice)+";\n");
 console.log(`Generated ${timeline.scenes.length} scene sub-compositions in video/compositions/`);
 
 // 2. Parse subtitles.srt -> video/compositions/captions.html
@@ -78,7 +82,7 @@ function parseSrtTime(ts) {
   return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]) + Number(m[4]) / 1000;
 }
 
-const srtRaw = fs.readFileSync(path.join(ROOT, "kich-ban/subtitles.srt"), "utf8").trim();
+const srtRaw = fs.readFileSync(path.join(ROOT, "kich-ban/ban-dung/subtitles.srt"), "utf8").trim();
 const blocks = srtRaw.split(/\r?\n\r?\n+/);
 const cues = [];
 for (const b of blocks) {
@@ -143,20 +147,20 @@ fs.writeFileSync(path.join(COMP_DIR, "captions.html"), captionsHtml, "utf8");
 console.log(`Generated captions.html (${cues.length} subtitle cues)`);
 
 // 3. Detect optional BGM/SFX tracks in audio/ (added in Phase 6)
-const bgmFile = path.join(ROOT, "audio/bgm_master.wav");
-const sfxFile = path.join(ROOT, "audio/sfx_master.wav");
+const bgmFile = path.join(ROOT, "audio/bgm_edit.wav");
+const sfxFile = path.join(ROOT, "audio/sfx_edit.wav");
 const extraAudioTags = [];
 if (fs.existsSync(bgmFile)) {
-  extraAudioTags.push(`      <audio id="bgm-master" class="clip" src="assets/audio/bgm_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="3" data-volume="0.24"></audio>`);
+  extraAudioTags.push(`      <audio id="bgm-master" class="clip" src="assets/audio/bgm_edit.wav" data-start="0" data-duration="${totalDur}" data-track-index="3" data-volume="0.24"></audio>`);
 }
 if (fs.existsSync(sfxFile)) {
-  extraAudioTags.push(`      <audio id="sfx-master" class="clip" src="assets/audio/sfx_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="4" data-volume="0.85"></audio>`);
+  extraAudioTags.push(`      <audio id="sfx-master" class="clip" src="assets/audio/sfx_edit.wav" data-start="0" data-duration="${totalDur}" data-track-index="4" data-volume="0.85"></audio>`);
 }
 
 // 4. Write root video/index.html
 const sceneHosts = timeline.scenes.map((s) => {
   const st = Number(s.start_sec.toFixed(3));
-  const dur = Number(s.duration_sec.toFixed(3));
+  const dur = Number((Number(s.end_sec.toFixed(3))-Number(s.start_sec.toFixed(3))).toFixed(3));
   return `      <div id="${s.id}" class="clip" data-composition-id="${s.id}" data-composition-src="compositions/${s.id}.html" data-start="${st}" data-duration="${dur}" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:1;"></div>`;
 }).join("\n");
 
@@ -169,17 +173,13 @@ const indexHtml = `<!doctype html>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1920, height=1080" />
     <title>Phong Vân — Coder Kể Chuyện</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=JetBrains+Mono:wght@600;700;800&family=Ma+Shan+Zheng&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap"
-    />
     <link rel="stylesheet" href="assets/css/stage.css" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/gsap.min.js"></script>
     <script src="assets/data/stage-data.js"></script>
     <script src="assets/js/story-graphics.js"></script>
-    <script src="assets/js/chibi-stage.js"></script>
+    <script src="assets/js/dragon-stage.js"></script><script src="assets/js/director.js"></script>
+    <script src="assets/js/cinema.js"></script><script src="assets/js/environment.js"></script>
+    <script src="assets/data/storyteller-voice.js"></script><script src="assets/js/storyteller.js"></script><script src="assets/js/chibi-stage.js"></script>
     <style>
       html,
       body {
@@ -208,7 +208,7 @@ const indexHtml = `<!doctype html>
       data-height="1080"
     >
 ${sceneHosts}
-      <audio id="voiceover-master" class="clip" src="assets/audio/voiceover_master.wav" data-start="0" data-duration="${totalDur}" data-track-index="2" data-volume="1"></audio>
+      <audio id="voiceover-master" class="clip" src="assets/audio/voiceover_edit.wav" data-start="0" data-duration="${totalDur}" data-track-index="2" data-volume="1"></audio>
 ${extraAudioTags.join("\n")}
     </div>
     <script>
@@ -222,4 +222,4 @@ ${extraAudioTags.join("\n")}
 </html>
 `;
 fs.writeFileSync(path.join(VIDEO_DIR, "index.html"), indexHtml, "utf8");
-console.log(`Generated video/index.html (totalDuration=${totalDur}s, 47 scenes + captions + voiceover)`);
+console.log(`Generated video/index.html (totalDuration=${totalDur}s, 47 scenes + external SRT + voiceover)`);

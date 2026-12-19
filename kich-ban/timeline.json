@@ -1239,8 +1239,8 @@
       "start_sec": 27.7031,
       "end_sec": 30.5585,
       "duration_sec": 2.8554,
-      "pause_after_sec": 0.38,
-      "slot_end_sec": 30.9385,
+      "pause_after_sec": 0.24,
+      "slot_end_sec": 30.7985,
       "start_frame": 665,
       "end_frame": 733
     },
@@ -1250,13 +1250,13 @@
       "scene": "S03",
       "act": 0,
       "text": "Hôm nay tôi kể toàn bộ Phong Vân, bộ truyện tranh võ hiệp Hồng Kông mà chắc nhiều bác thế hệ 8x, 9x từng thuê ở tiệm truyện đầu ngõ, đọc lén trong giờ học, rồi bị cô giáo tịch thu.",
-      "start_sec": 30.9385,
-      "end_sec": 40.815,
-      "duration_sec": 9.8765,
-      "pause_after_sec": 0.38,
+      "start_sec": 30.7985,
+      "end_sec": 41.037,
+      "duration_sec": 10.2385,
+      "pause_after_sec": 0.158,
       "slot_end_sec": 41.195,
-      "start_frame": 743,
-      "end_frame": 980
+      "start_frame": 739,
+      "end_frame": 985
     },
     {
       "id": 12,

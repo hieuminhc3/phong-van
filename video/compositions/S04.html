@@ -12,7 +12,7 @@
   <script>
     (() => {
       const rootEl = document.getElementById("mount-S04");
-      const spec = {"id":"S04","duration":18.201,"seed":1111,"bg":"giay-ke-o-kem","splitScreen":true,"header":{"badge":"PHONG CÁCH","title":"Manga Nhật Bản vs. Manhua Hồng Kông"},"actors":[{"slug":"hoc-sinh-doc-truyen","x":480,"expr":"binh-thuong","action":"idle","label":"Manga Nhật"},{"slug":"bo-kinh-van","x":1440,"flip":true,"scale":1.1,"showProp":false,"expr":"gian","action":"attack","actionAt":9.5,"label":"Manhua Hồng Kông"}],"camera":[{"at":0,"scale":1,"x":0,"y":0},{"at":9.2,"scale":1.16,"x":-120,"y":-25,"dur":0.9},{"at":14.5,"scale":1.04,"x":0,"y":0,"dur":1.2}],"shakeAt":[9.75]};
+      const spec = {"id":"S04","duration":18.201,"seed":1111,"bg":"giay-ke-o-kem","splitScreen":false,"actors":[{"slug":"coder-ke-chuyen","x":960,"enterAt":0,"exitAt":2.7529,"expr":"vui","action":"talk"}],"camera":[{"at":0,"dur":0,"scale":1.21,"x":62,"y":-70,"ease":"power3.out"},{"at":0,"dur":2.753,"scale":1.06,"x":0,"y":-20,"ease":"sine.inOut"},{"at":2.753,"dur":15.448,"scale":1.1,"x":0,"y":-33,"ease":"sine.inOut"}],"shakeAt":[],"beats":[{"kind":"art","at":2.6129,"to":6.4499,"value":"manga-trang-den"},{"kind":"art","at":6.189900000000001,"to":18.201,"value":"manhua-hong-kong"}],"slashes":[],"outgoing":"ink","film":[]};
       const tl = window.ChibiStage.buildScene(rootEl, spec);
       window.__timelines["S04"] = tl;
     })();

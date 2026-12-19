@@ -39,7 +39,7 @@ Nhưng ông ta quên mất câu thơ thứ hai.
 Xin chào các bác, lại là tôi, Coder Kể Chuyện đây.
 
 11
-00:00:30,938 --> 00:00:40,815
+00:00:30,798 --> 00:00:41,037
 Hôm nay tôi kể toàn bộ Phong Vân, bộ truyện tranh võ hiệp Hồng Kông mà chắc nhiều bác thế hệ 8x, 9x từng thuê ở tiệm truyện đầu ngõ, đọc lén trong giờ học, rồi bị cô giáo tịch thu.
 
 12

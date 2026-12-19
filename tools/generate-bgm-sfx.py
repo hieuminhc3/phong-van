@@ -1,7 +1,7 @@
 """
-Tổng hợp bản phối nhạc nền ngũ cung võ hiệp 4 tâm trạng (audio/bgm_master.wav)
-và hiệu ứng âm thanh đúng mốc hành động/chuyển cảnh (audio/sfx_master.wav)
-khớp chính xác 1252.3755s (48kHz, 16-bit stereo) theo kich-ban/timeline.json.
+Tổng hợp bản phối nhạc nền ngũ cung võ hiệp 4 tâm trạng (audio/bgm_edit.wav)
+và hiệu ứng âm thanh đúng mốc hành động/chuyển cảnh (audio/sfx_edit.wav)
+khớp chính xác với bản dựng (48kHz, 16-bit stereo) theo kich-ban/ban-dung/timeline.json.
 100% âm thanh tự tổng hợp (không lo bản quyền YouTube).
 """
 import json
@@ -13,7 +13,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
 
-with open(os.path.join(ROOT, "kich-ban", "timeline.json"), encoding="utf-8") as f:
+with open(os.path.join(ROOT, "kich-ban","ban-dung", "timeline.json"), encoding="utf-8") as f:
     tl = json.load(f)
 
 total_sec = float(tl["total_duration_sec"])
@@ -24,7 +24,7 @@ MOOD_MAP = {
     "S01": "mystic", "S02": "mystic", "S03": "warm", "S04": "warm", "S05": "warm",
     "S06": "warm", "S07": "action", "S08": "mystic", "S09": "warm",
     "S10": "action", "S11": "action", "S12": "warm", "S13": "warm", "S14": "warm", "S15": "warm",
-    "S16": "somber", "S17": "somber", "S18": "warm", "S19": "action", "S20": "somber", "S21": "warm", "S22": "somber",
+    "S16": "somber", "S17": "somber", "S18": "somber", "S19": "action", "S20": "somber", "S21": "warm", "S22": "somber",
     "S23": "mystic", "S24": "mystic", "S25": "action", "S26": "somber", "S27": "somber", "S28": "action", "S29": "somber", "S30": "somber",
     "S31": "warm", "S32": "mystic", "S33": "action", "S34": "action", "S35": "warm", "S36": "somber",
     "S37": "somber", "S38": "action", "S39": "somber", "S40": "somber", "S41": "warm",
@@ -123,6 +123,7 @@ for scene in tl["scenes"]:
     seg_l = pad.copy()
     seg_r = pad.copy()
 
+    if sid in {"S17","S22","S29","S30","S44"}: step_s *= 2.6
     # Gentle guzheng plucks
     cur = 0.25
     pat_idx = 0
@@ -144,63 +145,68 @@ for scene in tl["scenes"]:
         cur += step_s * (1.0 if (pat_idx % 4 != 3) else 1.5)
         pat_idx += 1
 
-    # Hard dramatic silence cut for Hook punchline S02 (last 3.5s) and S19 ("Hung Ba thua")
-    if sid == "S02":
-        cut = int(12.6 * SR)
-        if cut < seg_len:
-            seg_l[cut:] *= 0.0
-            seg_r[cut:] *= 0.0
+    # Fade under pauses and the cliff fall. Ramp both edges to prevent clicks.
+    for first,last in {"S02":[(12.6,18)],"S17":[(18,19.58)],"S19":[(23.64,24.82)],
+                       "S22":[(5.62,6.65),(11.1,12.4)],"S29":[(17.8,21.36)],
+                       "S40":[(16.85,18.55)],"S44":[(25.21,26.78)]}.get(sid,[]):
+        fade *= np.interp(t,[first-.25,first,last,last+.4],[1,0,0,1])
+    bgm_l[i0:i1] = seg_l*fade
+    bgm_r[i0:i1] = seg_r*fade
 
-    bgm_l[i0:i1] += seg_l
-    bgm_r[i0:i1] += seg_r
+write_wav_stereo(os.path.join(ROOT,"audio","bgm_edit.wav"),bgm_l,bgm_r)
+del bgm_l,bgm_r
+sfx_l=np.zeros(N,dtype=np.float32)
+sfx_r=np.zeros_like(sfx_l)
+def sound(sec,sig,pan=0):
+    pos=round(sec*SR)
+    sfx_l[pos:pos+len(sig)]+=sig*(1-pan)
+    sfx_r[pos:pos+len(sig)]+=sig*(1+pan)
 
-write_wav_stereo(os.path.join(ROOT, "audio", "bgm_master.wav"), bgm_l, bgm_r)
-
-# 2. Build SFX master (impacts at exact shakeAt offsets + subtle transition whoosh between acts)
-sfx_l = np.zeros(N, dtype=np.float32)
-sfx_r = np.zeros(N, dtype=np.float32)
-
-SHAKE_EVENTS = {
-    "S02": [12.9],
-    "S04": [9.75],
-    "S07": [10.8],
-    "S10": [9.45],
-    "S11": [3.8, 4.3],
-    "S17": [12.95],
-    "S19": [11.3, 21.7],
-    "S22": [5.15],
-    "S24": [12.3],
-    "S25": [10.4, 11.5],
-    "S28": [3.3, 9.1],
-    "S29": [12.5],
-    "S33": [7.2, 10.5],
-    "S34": [2.3, 10.2],
-    "S38": [9.3, 14.8],
-    "S40": [14.8],
-    "S41": [4.2],
-    "S43": [27.8],
-}
-
-scene_map = {s["id"]: s for s in tl["scenes"]}
-imp = synth_impact(0.42, 128.0, 36.0, amp=0.52)
-whoosh = synth_whoosh(0.28, amp=0.22)
-
-for sid, offsets in SHAKE_EVENTS.items():
-    st = scene_map[sid]["start_sec"]
-    for off in offsets:
-        pos = int(round((st + off) * SR))
-        end = min(N, pos + imp.size)
-        if 0 <= pos < N:
-            sfx_l[pos:end] += imp[:end - pos]
-            sfx_r[pos:end] += imp[:end - pos]
-
-# Soft act transition whoosh at start of Acts 1..8
-for act in tl["acts"]:
-    if act["id"] == 0:
-        continue
-    pos = max(0, int(round((act["start_sec"] - 0.1) * SR)))
-    end = min(N, pos + whoosh.size)
-    sfx_l[pos:end] += whoosh[:end - pos]
-    sfx_r[pos:end] += whoosh[:end - pos]
-
-write_wav_stereo(os.path.join(ROOT, "audio", "sfx_master.wav"), sfx_l, sfx_r)
+import re
+from pathlib import Path
+for scene in tl["scenes"]:
+    sid=scene["id"]
+    offset=scene["start_sec"]
+    html=(Path(ROOT)/"video"/"compositions"/(sid+".html")).read_text(encoding="utf8")
+    sp=json.loads(re.search(r'const spec = (.+);',html)[1])
+    assert abs(sp["duration"]-scene["duration_sec"])<.002
+    for at in sp["shakeAt"]:
+        sound(offset+at,synth_impact(.48,105 if sid in ("S17","S22") else 143,38,.23 if sid in ("S17","S22","S40") else .31))
+    quiet=sid in ("S17","S22","S40")
+    for k,fx in enumerate(sp["film"]):
+        start=offset+fx["t"]
+        dur=fx["end"]-fx["t"]
+        pan=.29*(fx["x"]/960-1)
+        kind=fx["kind"]
+        if "contact" in fx:
+            # Follow the projectile across the stereo field, thinning the sound on tragic beats.
+            if k and "contact" in sp["film"][k-1] and abs(sp["film"][k-1]["contact"]-fx["contact"])<.05: continue
+            sweep=synth_whoosh(dur,.15 if quiet else .27)
+            u=np.arange(sweep.size)/sweep.size
+            if kind in ("arc","ray"):
+                sec=u*dur
+                sweep+=.019*np.sin(2*np.pi*(1030*sec-340*sec*u))*np.sin(np.pi*u)**3
+            sound(start,sweep,np.linspace(pan,.34*(fx["tx"]/960-1),sweep.size))
+        elif kind=="burst" and not quiet:
+            if all(abs(fx["t"]-s)>.1 for s in sp["shakeAt"]):
+                sound(start,synth_impact(.39,107,47,.127),pan)
+            if fx["c"] in ("gold","ice","wind"):
+                sec=np.arange(round(.56*SR))/SR
+                chime=sum(np.sin(2*np.pi*f*sec) for f in (919,1381,1891))
+                sound(start,.028*chime*np.minimum(1,sec/.009)*np.exp(-sec*9)*np.minimum(1,(.56-sec)/.06),pan)
+        elif kind in ("vortex","rift","swords","seal","freeze"):
+            sec=np.arange(int(dur*SR))/SR
+            pitch={"vortex":81,"rift":59,"swords":297,"seal":119,"freeze":467}[kind]
+            charge=np.sin(2*np.pi*pitch*(sec+.091*sec**2/dur))
+            sound(start,.022*charge*np.sin(np.pi*sec/dur)**2+synth_whoosh(dur,.105),pan)
+    if sp.get("outgoing") in ("wind","storm","blood","ink") and sid!="S47":
+        sound(offset+sp["duration"]-.173,synth_whoosh(.4,.124))
+    if sid in ("S29","S44"):
+        sound(offset+(16.16 if sid=="S29" else 23.48),synth_whoosh(4.2,.18))
+    if sid=="S43":
+        for at in (25.8,27.65,28.71,29.22,29.55,29.73):
+            sound(offset+at,synth_pluck(710,.13,.054))
+    if sid=="S02":sound(offset+12.88,synth_impact(.41,102,41,.23))
+for a in tl["acts"][1:]:
+    sound(a["start_sec"]-.1,synth_whoosh(.29,.18))
+write_wav_stereo(os.path.join(ROOT,"audio","sfx_edit.wav"),sfx_l,sfx_r)

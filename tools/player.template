@@ -1,0 +1,77 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phong Vân • Coder Kể Chuyện</title><base href="video/">
+<link rel="stylesheet" href="assets/css/stage.css">
+<style>
+body{background:#0e1218;color:#f2e8cf;font:16px/1.35 "Segoe UI",Arial,sans-serif}
+main{margin:auto;width:min(96vw,calc((100vh - 156px)*1.77778));min-width:min(96vw,480px)}
+header,footer{display:flex;gap:12px;align-items:center;padding:12px 0}
+h1{font:700 24px Georgia,serif;margin-right:auto;color:#ffd483}
+#frame{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;background:black;cursor:pointer}
+#film{width:1920px;height:1080px;transform-origin:0 0;position:absolute;left:0;top:0}
+#sub{position:absolute;bottom:3%;width:100%;text-align:center;font:600 46px/1.3 Arial,sans-serif;color:white;white-space:pre-line;z-index:100}
+#sub span{background:#090909db;padding:4px 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#sub span:empty{display:none}
+select,button{min-width:0;border-radius:5px;padding:8px;border:1px solid #606263;background:#20242b;color:white;font:inherit;cursor:pointer}
+select{flex:1}button[aria-pressed=true]{background:#f2c16c;color:black}
+audio{width:100%;display:block;height:42px;color-scheme:dark}
+#frame:fullscreen{display:grid;place-items:center}
+@media(max-width:700px){header,footer{font-size:13px;gap:5px}h1{font-size:17px}}
+</style>
+<script src="assets/js/gsap.min.js"></script><script src="assets/data/stage-data.js"></script>
+<script src="assets/js/story-graphics.js"></script><script src="assets/js/dragon-stage.js"></script><script src="assets/js/director.js"></script><script src="assets/js/cinema.js"></script><script src="assets/js/environment.js"></script>
+<script src="assets/data/storyteller-voice.js"></script><script src="assets/js/storyteller.js"></script><script src="assets/js/chibi-stage.js"></script>
+</head><body><main>
+<header><h1>Phong Vân</h1><span>Coder Kể Chuyện</span><button id="cc" aria-pressed="false">Phụ đề</button><button id="fs">Toàn màn hình</button></header>
+<div id="frame"><div id="film"><div id="sub"><span></span></div></div></div>
+<audio controls preload="auto" src="assets/audio/preview_edit.wav"></audio>
+<footer><button id="prev" aria-label="Cảnh trước">◀</button><select aria-label="Đến cảnh"></select><button id="next" aria-label="Cảnh sau">▶</button></footer>
+</main><script>
+const scenes=SCENE_DATA,cues=CUE_DATA;
+const $=q=>document.querySelector(q),frame=$('#frame'),film=$('#film'),player=$('audio'),menu=$('select'),sub=$('#sub span'),cc=$('#cc');
+let index=-1,active=new Map(),show=false;
+const fmt=s=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':');
+scenes.forEach(([s,title,spec],i)=>menu.add(new Option(spec.id+'   ·   '+fmt(s)+'   '+title,i)));
+function size(){
+ let scale=Math.min(frame.clientWidth/1920,frame.clientHeight/1080);
+ film.style.transform='scale('+scale+')';film.style.left=(frame.clientWidth-1920*scale)/2+'px';film.style.top=(frame.clientHeight-1080*scale)/2+'px';
+}
+new ResizeObserver(size).observe(frame);
+function load(i){
+ if(i>=scenes.length||active.has(i))return;
+ let el=document.createElement('div');el.style.cssText='position:absolute;inset:0;visibility:hidden';film.appendChild(el);
+ const tl=ChibiStage.buildScene(el,scenes[i][2]);active.set(i,{tl,el});
+}
+function draw(){
+ const t=player.currentTime,i=scenes.findLastIndex(s=>s[0]<=t);
+ if(i!==index){
+   for(const [k,obj] of active)if(k!==i&&k!==i+1){obj.tl.kill();obj.el.remove();active.delete(k)}
+   load(i);load(i+1);active.get(i).el.style.visibility='visible';
+   if(active.has(i+1))active.get(i+1).el.style.visibility='hidden';
+   index=i;menu.value=i;
+ }
+ active.get(i).tl.seek(t-scenes[i][0],false);
+ const text=show?(cues.find(c=>c[0]<=t&&c[1]>t)?.[2]||''):'';
+ if(sub.textContent!==text)sub.textContent=text;
+}
+function jump(i){if(i>=0&&i<scenes.length){player.currentTime=scenes[i][0]+.001;draw()}}
+menu.onchange=()=>jump(+menu.value);
+$('#prev').onclick=()=>jump(index-1);$('#next').onclick=()=>jump(index+1);
+cc.onclick=()=>{show=!show;cc.setAttribute('aria-pressed',String(show));draw()};
+$('#fs').onclick=()=>frame.requestFullscreen();
+frame.onclick=()=>player.paused?player.play():player.pause();
+player.onseeked=player.ontimeupdate=draw;
+window.addEventListener('keydown',e=>{
+ if(['SELECT','AUDIO','BUTTON'].includes(e.target.tagName)&&!document.fullscreenElement)return;
+ if(e.code==='Space'){e.preventDefault();frame.click()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')player.currentTime=Math.max(0,player.currentTime+(e.key==='ArrowRight'?5:-5));
+});
+function tick(){if(!player.paused)draw();requestAnimationFrame(tick)}
+// Direct links in the review notes land just before a beat, ready to play.
+function cueFromLink(){
+ const t=Number(new URLSearchParams(location.hash.slice(1)).get('t'));
+ if(Number.isFinite(t)&&t>0&&t<player.duration){player.currentTime=t;draw()}
+}
+player.addEventListener('loadedmetadata',cueFromLink,{once:true});
+window.addEventListener('hashchange',cueFromLink);
+size();if(player.readyState)cueFromLink();draw();tick();
+</script></body></html>

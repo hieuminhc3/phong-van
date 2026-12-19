@@ -12,7 +12,7 @@
   <script>
     (() => {
       const rootEl = document.getElementById("mount-S36");
-      const spec = {"id":"S36","duration":6.067,"seed":2295,"bg":"tuyet-son-quyet-dau","tint":"rgba(115, 175, 215, 0.20)","header":{"badge":"HẾT PHẦN 2","title":"Phong Vân băng phong — Võ lâm yên bình 10 năm"},"actors":[{"slug":"nhiep-phong","x":760,"showProp":false,"expr":"nham","action":"idle","label":"Nhiếp Phong"},{"slug":"bo-kinh-van","x":1160,"flip":true,"showProp":false,"expr":"nham","action":"idle","label":"Bộ Kinh Vân"}],"camera":[{"at":0,"scale":1.08,"x":0,"y":-15},{"at":0.4,"scale":1,"x":0,"y":0,"dur":5.567}]};
+      const spec = {"id":"S36","duration":6.067,"seed":2295,"bg":"tuyet-son-quyet-dau","tint":"rgba(115, 175, 215, 0.20)","actors":[{"slug":"nhiep-phong","x":760,"showProp":false,"expr":"nham","action":"idle","label":"Nhiếp Phong","exprChanges":[]},{"slug":"bo-kinh-van","x":1160,"flip":true,"showProp":false,"expr":"nham","action":"idle","label":"Bộ Kinh Vân","exprChanges":[]}],"camera":[{"at":0,"dur":0,"scale":1.32,"x":0,"y":-107,"ease":"power3.out"},{"at":0,"dur":6.067,"scale":1.01,"x":0,"y":-3,"ease":"sine.inOut"}],"beats":[{"kind":"ink","at":3.16,"to":5.6,"value":"Mười năm sau","x":960,"y":192,"size":50}],"shakeAt":[],"slashes":[],"incoming":"frost","outgoing":"paper","film":[{"kind":"freeze","t":0.1,"end":6.067,"c":"ice","x":942,"y":908,"size":1}]};
       const tl = window.ChibiStage.buildScene(rootEl, spec);
       window.__timelines["S36"] = tl;
     })();

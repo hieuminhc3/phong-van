@@ -12,7 +12,7 @@
   <script>
     (() => {
       const rootEl = document.getElementById("mount-S21");
-      const spec = {"id":"S21","duration":10.953,"seed":1740,"bg":"ho-truc-an-cu","header":{"badge":"ẨN CƯ","title":"Phế võ công — Một ông già với đứa con gái ruột"},"actors":[{"slug":"hung-ba-an-cu","x":740,"expr":"nham","action":"idle","label":"Hùng Bá (Ẩn cư)"},{"slug":"u-nhuoc","x":1180,"flip":true,"expr":"vui","action":"idle","label":"U Nhược"}],"camera":[{"at":0,"scale":1.12,"x":0,"y":-20},{"at":4.5,"scale":1,"x":0,"y":0,"dur":3.5}]};
+      const spec = {"id":"S21","duration":10.953,"seed":1740,"bg":"ho-truc-an-cu","actors":[{"slug":"hung-ba-an-cu","x":740,"expr":"nham","action":"idle","label":"Hùng Bá (Ẩn cư)","exprChanges":[]},{"slug":"u-nhuoc","x":1410,"flip":true,"expr":"vui","action":"idle","label":"U Nhược","moves":[{"at":4.9,"x":1080,"y":908,"dur":1.62,"scale":1,"roll":0,"ease":"power2.inOut"}],"exprChanges":[]}],"camera":[{"at":0,"dur":0,"scale":1.27,"x":131,"y":-90,"ease":"power3.out"},{"at":0,"dur":6.3,"scale":1.1,"x":-41,"y":-33,"ease":"sine.inOut"},{"at":6.3,"dur":4.653,"scale":1.14,"x":-87,"y":-47,"ease":"sine.inOut"}],"beats":[{"kind":"ink","at":1.36,"to":3.9,"value":"U Nhược","x":1410,"y":192,"size":50}],"shakeAt":[],"slashes":[],"incoming":"smoke","film":[]};
       const tl = window.ChibiStage.buildScene(rootEl, spec);
       window.__timelines["S21"] = tl;
     })();
